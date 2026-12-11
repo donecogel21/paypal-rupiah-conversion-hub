@@ -10,33 +10,329 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BengkelRouteImport } from './routes/bengkel'
+import { Route as BeritaRouteImport } from './routes/berita'
+import { Route as ConvertRouteImport } from './routes/convert'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as JasaBayarRouteImport } from './routes/jasa-bayar'
+import { Route as LacakRouteImport } from './routes/lacak'
+import { Route as LaporRouteImport } from './routes/lapor'
+import { Route as LokasiRouteImport } from './routes/lokasi'
+import { Route as PanduanRouteImport } from './routes/panduan'
+import { Route as PembuatanAkunRouteImport } from './routes/pembuatan-akun'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TentangRouteImport } from './routes/tentang'
+import { Route as TutorialRouteImport } from './routes/tutorial'
+import { Route as UlasanRouteImport } from './routes/ulasan'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAkunRouteImport } from './routes/_authenticated/akun'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as DrafIndexRouteImport } from './routes/draf.index'
+import { Route as DrafSlugRouteImport } from './routes/draf.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BengkelRoute = BengkelRouteImport.update({
+  id: '/bengkel',
+  path: '/bengkel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeritaRoute = BeritaRouteImport.update({
+  id: '/berita',
+  path: '/berita',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConvertRoute = ConvertRouteImport.update({
+  id: '/convert',
+  path: '/convert',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JasaBayarRoute = JasaBayarRouteImport.update({
+  id: '/jasa-bayar',
+  path: '/jasa-bayar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LacakRoute = LacakRouteImport.update({
+  id: '/lacak',
+  path: '/lacak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaporRoute = LaporRouteImport.update({
+  id: '/lapor',
+  path: '/lapor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LokasiRoute = LokasiRouteImport.update({
+  id: '/lokasi',
+  path: '/lokasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanduanRoute = PanduanRouteImport.update({
+  id: '/panduan',
+  path: '/panduan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PembuatanAkunRoute = PembuatanAkunRouteImport.update({
+  id: '/pembuatan-akun',
+  path: '/pembuatan-akun',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TentangRoute = TentangRouteImport.update({
+  id: '/tentang',
+  path: '/tentang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorialRoute = TutorialRouteImport.update({
+  id: '/tutorial',
+  path: '/tutorial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UlasanRoute = UlasanRouteImport.update({
+  id: '/ulasan',
+  path: '/ulasan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAkunRoute = AuthenticatedAkunRouteImport.update({
+  id: '/akun',
+  path: '/akun',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DrafIndexRoute = DrafIndexRouteImport.update({
+  id: '/draf/',
+  path: '/draf/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DrafSlugRoute = DrafSlugRouteImport.update({
+  id: '/draf/$slug',
+  path: '/draf/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/bengkel': typeof BengkelRoute
+  '/berita': typeof BeritaRoute
+  '/convert': typeof ConvertRoute
+  '/faq': typeof FaqRoute
+  '/jasa-bayar': typeof JasaBayarRoute
+  '/lacak': typeof LacakRoute
+  '/lapor': typeof LaporRoute
+  '/lokasi': typeof LokasiRoute
+  '/panduan': typeof PanduanRoute
+  '/pembuatan-akun': typeof PembuatanAkunRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tentang': typeof TentangRoute
+  '/tutorial': typeof TutorialRoute
+  '/ulasan': typeof UlasanRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/akun': typeof AuthenticatedAkunRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/draf/$slug': typeof DrafSlugRoute
+  '/blog/': typeof BlogIndexRoute
+  '/draf/': typeof DrafIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/bengkel': typeof BengkelRoute
+  '/berita': typeof BeritaRoute
+  '/convert': typeof ConvertRoute
+  '/faq': typeof FaqRoute
+  '/jasa-bayar': typeof JasaBayarRoute
+  '/lacak': typeof LacakRoute
+  '/lapor': typeof LaporRoute
+  '/lokasi': typeof LokasiRoute
+  '/panduan': typeof PanduanRoute
+  '/pembuatan-akun': typeof PembuatanAkunRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tentang': typeof TentangRoute
+  '/tutorial': typeof TutorialRoute
+  '/ulasan': typeof UlasanRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/akun': typeof AuthenticatedAkunRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/draf/$slug': typeof DrafSlugRoute
+  '/blog': typeof BlogIndexRoute
+  '/draf': typeof DrafIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/bengkel': typeof BengkelRoute
+  '/berita': typeof BeritaRoute
+  '/convert': typeof ConvertRoute
+  '/faq': typeof FaqRoute
+  '/jasa-bayar': typeof JasaBayarRoute
+  '/lacak': typeof LacakRoute
+  '/lapor': typeof LaporRoute
+  '/lokasi': typeof LokasiRoute
+  '/panduan': typeof PanduanRoute
+  '/pembuatan-akun': typeof PembuatanAkunRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tentang': typeof TentangRoute
+  '/tutorial': typeof TutorialRoute
+  '/ulasan': typeof UlasanRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/akun': typeof AuthenticatedAkunRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/draf/$slug': typeof DrafSlugRoute
+  '/blog/': typeof BlogIndexRoute
+  '/draf/': typeof DrafIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/bengkel'
+    | '/berita'
+    | '/convert'
+    | '/faq'
+    | '/jasa-bayar'
+    | '/lacak'
+    | '/lapor'
+    | '/lokasi'
+    | '/panduan'
+    | '/pembuatan-akun'
+    | '/reset-password'
+    | '/sitemap.xml'
+    | '/tentang'
+    | '/tutorial'
+    | '/ulasan'
+    | '/admin'
+    | '/akun'
+    | '/blog/$slug'
+    | '/draf/$slug'
+    | '/blog/'
+    | '/draf/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/bengkel'
+    | '/berita'
+    | '/convert'
+    | '/faq'
+    | '/jasa-bayar'
+    | '/lacak'
+    | '/lapor'
+    | '/lokasi'
+    | '/panduan'
+    | '/pembuatan-akun'
+    | '/reset-password'
+    | '/sitemap.xml'
+    | '/tentang'
+    | '/tutorial'
+    | '/ulasan'
+    | '/admin'
+    | '/akun'
+    | '/blog/$slug'
+    | '/draf/$slug'
+    | '/blog'
+    | '/draf'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/bengkel'
+    | '/berita'
+    | '/convert'
+    | '/faq'
+    | '/jasa-bayar'
+    | '/lacak'
+    | '/lapor'
+    | '/lokasi'
+    | '/panduan'
+    | '/pembuatan-akun'
+    | '/reset-password'
+    | '/sitemap.xml'
+    | '/tentang'
+    | '/tutorial'
+    | '/ulasan'
+    | '/_authenticated/admin'
+    | '/_authenticated/akun'
+    | '/blog/$slug'
+    | '/draf/$slug'
+    | '/blog/'
+    | '/draf/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  BengkelRoute: typeof BengkelRoute
+  BeritaRoute: typeof BeritaRoute
+  ConvertRoute: typeof ConvertRoute
+  FaqRoute: typeof FaqRoute
+  JasaBayarRoute: typeof JasaBayarRoute
+  LacakRoute: typeof LacakRoute
+  LaporRoute: typeof LaporRoute
+  LokasiRoute: typeof LokasiRoute
+  PanduanRoute: typeof PanduanRoute
+  PembuatanAkunRoute: typeof PembuatanAkunRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TentangRoute: typeof TentangRoute
+  TutorialRoute: typeof TutorialRoute
+  UlasanRoute: typeof UlasanRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  DrafSlugRoute: typeof DrafSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  DrafIndexRoute: typeof DrafIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +344,206 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bengkel': {
+      id: '/bengkel'
+      path: '/bengkel'
+      fullPath: '/bengkel'
+      preLoaderRoute: typeof BengkelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/berita': {
+      id: '/berita'
+      path: '/berita'
+      fullPath: '/berita'
+      preLoaderRoute: typeof BeritaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/convert': {
+      id: '/convert'
+      path: '/convert'
+      fullPath: '/convert'
+      preLoaderRoute: typeof ConvertRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jasa-bayar': {
+      id: '/jasa-bayar'
+      path: '/jasa-bayar'
+      fullPath: '/jasa-bayar'
+      preLoaderRoute: typeof JasaBayarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lacak': {
+      id: '/lacak'
+      path: '/lacak'
+      fullPath: '/lacak'
+      preLoaderRoute: typeof LacakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lapor': {
+      id: '/lapor'
+      path: '/lapor'
+      fullPath: '/lapor'
+      preLoaderRoute: typeof LaporRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lokasi': {
+      id: '/lokasi'
+      path: '/lokasi'
+      fullPath: '/lokasi'
+      preLoaderRoute: typeof LokasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panduan': {
+      id: '/panduan'
+      path: '/panduan'
+      fullPath: '/panduan'
+      preLoaderRoute: typeof PanduanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pembuatan-akun': {
+      id: '/pembuatan-akun'
+      path: '/pembuatan-akun'
+      fullPath: '/pembuatan-akun'
+      preLoaderRoute: typeof PembuatanAkunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tentang': {
+      id: '/tentang'
+      path: '/tentang'
+      fullPath: '/tentang'
+      preLoaderRoute: typeof TentangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutorial': {
+      id: '/tutorial'
+      path: '/tutorial'
+      fullPath: '/tutorial'
+      preLoaderRoute: typeof TutorialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ulasan': {
+      id: '/ulasan'
+      path: '/ulasan'
+      fullPath: '/ulasan'
+      preLoaderRoute: typeof UlasanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/akun': {
+      id: '/_authenticated/akun'
+      path: '/akun'
+      fullPath: '/akun'
+      preLoaderRoute: typeof AuthenticatedAkunRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/draf/': {
+      id: '/draf/'
+      path: '/draf'
+      fullPath: '/draf/'
+      preLoaderRoute: typeof DrafIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/draf/$slug': {
+      id: '/draf/$slug'
+      path: '/draf/$slug'
+      fullPath: '/draf/$slug'
+      preLoaderRoute: typeof DrafSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAkunRoute: typeof AuthenticatedAkunRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAkunRoute: AuthenticatedAkunRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  BengkelRoute: BengkelRoute,
+  BeritaRoute: BeritaRoute,
+  ConvertRoute: ConvertRoute,
+  FaqRoute: FaqRoute,
+  JasaBayarRoute: JasaBayarRoute,
+  LacakRoute: LacakRoute,
+  LaporRoute: LaporRoute,
+  LokasiRoute: LokasiRoute,
+  PanduanRoute: PanduanRoute,
+  PembuatanAkunRoute: PembuatanAkunRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TentangRoute: TentangRoute,
+  TutorialRoute: TutorialRoute,
+  UlasanRoute: UlasanRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  DrafSlugRoute: DrafSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  DrafIndexRoute: DrafIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

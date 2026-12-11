@@ -1,0 +1,202 @@
+{
+  "blogsData": [
+    {
+      "t": "Cara Menghindari Limit Paypal",
+      "d": "Pelajari cara menjaga kesehatan akun Anda dari deteksi robotik sistem keamanan PayPal.",
+      "full": "Untuk menghindari pembatasan atau *limit* pada akun PayPal Anda, langkah paling krusial yang harus dilakukan adalah menyelesaikan seluruh proses verifikasi identitas (**Know Your Customer/KYC**) secara penuh dengan menautkan kartu debit/kredit yang valid, menghubungkan rekening bank lokal, serta mengunggah dokumen resmi seperti KTP atau paspor agar sistem memercayai legalitas akun Anda. Selain itu, Anda wajib menjaga pola transaksi yang sehat dengan menghindari lonjakan drastis pada volume atau nominal dana yang masuk maupun keluar secara mendadak—lakukan eskalasi arus kas secara bertahap terutama jika Anda sering menerima pembayaran dari luar negeri—serta hindari mengakses akun menggunakan **VPN** atau berpindah-pindah perangkat dalam waktu singkat karena sistem keamanan PayPal sangat sensitif terhadap perubahan IP yang mencurigakan. Terakhir, selalu lengkapi transaksi bisnis dengan **invoice** atau dokumen pendukung yang jelas, segera isi informasi pengiriman atau nomor pelacakan jika ada, selesaikan setiap keluhan atau sengketa (*dispute*) pelanggan secepat mungkin, dan pastikan data profil PayPal Anda (termasuk nama legal) sepenuhnya cocok dengan data pada rekening bank penarikan demi mencegah sistem otomatis menyalakan alarm bahaya yang berujung pada pembekuan akun secara sepihak."
+    },
+    {
+      "t": "Cara Top Up Saldo PayPal dari Bank Lokal dan E-Wallet",
+      "d": "Langkah lengkap mengisi saldo PayPal dengan pembayaran Rupiah, dari menghitung total sampai saldo masuk.",
+      "full": "Top up saldo PayPal lewat jasa berjalan dalam empat langkah. Pertama, tentukan nominal dalam USD yang Anda butuhkan, lalu hitung total pembayarannya di kalkulator: nominal dikali rate Rp 18.500 per USD. Kedua, isi email PayPal tujuan dengan teliti, karena saldo dikirim ke email tersebut. Ketiga, kirim pesanan ke admin lewat WhatsApp dan tunggu konfirmasi rate serta tujuan pembayaran. Keempat, bayar lewat transfer bank atau e-wallet yang Anda pilih, kirim bukti bayar, lalu saldo dikirim setelah pembayaran tervalidasi. Simpan ID transaksi Anda untuk memantau status pesanan di halaman Lacak Pesanan. Jangan pernah memberikan kata sandi atau kode OTP PayPal kepada siapa pun; top up hanya memerlukan alamat email PayPal Anda."
+    },
+    {
+      "t": "Mengenal Perbedaan Saldo G&S dan F&F",
+      "d": "Mana yang lebih aman untuk transaksi bisnis Anda? Ketahui risikonya sekarang.",
+      "full": "Goods and Services (G&S) memberikan proteksi pembeli namun dikenakan potongan biaya. Friends and Family (F&F) bebas biaya namun tidak memiliki proteksi jika barang tidak sampai. Untuk transaksi profesional, sangat disarankan menggunakan kategori G&S agar kedua belah pihak terlindungi oleh sistem resolusi."
+    },
+    {
+      "t": "Tips Menang Dispute Sengketa Dana",
+      "d": "Cara memberikan bukti yang valid saat menghadapi klien atau pembeli yang curang.",
+      "full": "Jika ada klaim sengketa, segera unggah bukti pengiriman (Tracking Number) atau bukti serah terima jasa digital (Screenshot chat/email). PayPal akan memediasi kasus tersebut selama 20 hari. Kejujuran dan keakuratan bukti dokumen adalah kunci utama memenangkan sengketa di Resolution Center."
+    },
+    {
+      "t": "Verifikasi PayPal Tanpa Kartu Kredit Fisik",
+      "d": "Gunakan kartu debit bank digital seperti Bank Jago atau Jenius untuk verifikasi.",
+      "full": "Kini Anda tidak perlu lagi kartu kredit bank konvensional. Cukup gunakan fitur kartu debit virtual (VCC) dari bank digital modern Indonesia. Pastikan fitur transaksi internasional sudah aktif dan saldo di kartu mencukupi (sekitar $2) untuk proses penarikan saldo uji coba oleh PayPal."
+    },
+    {
+      "t": "Mengapa Saldo Anda Tertahan (Hold) 21 Hari?",
+      "d": "Penjelasan lengkap mengenai kebijakan keamanan bagi akun baru atau seller baru.",
+      "full": "Dana yang masuk sebagai G&S sering ditahan selama 21 hari oleh PayPal untuk menjamin pembeli menerima barangnya. Untuk mempercepat pencairan menjadi 'Available', Anda bisa memasukkan informasi pelacakan atau meminta pengirim menekan tombol 'Confirm Receipt' setelah 48 jam saldo diterima."
+    },
+    {
+      "t": "Rate Top Up Saldo PayPal: Rp 18.500 per USD",
+      "d": "Cara membaca rate top up dan menghitung total pembayaran untuk nominal berapa pun.",
+      "full": "Rate top up saldo PayPal di Done Cogel adalah Rp 18.500 untuk setiap 1 USD, dan berlaku sama untuk semua nominal. Cara menghitungnya sederhana: nominal USD dikali 18.500. Contohnya, top up $10 berarti Rp 185.000, $50 berarti Rp 925.000, dan $100 berarti Rp 1.850.000. Rate jasa top up berbeda dari kurs tengah bank karena sudah mencakup penyediaan saldo dan proses pengirimannya. Rate dapat berubah mengikuti kondisi pasar, jadi selalu konfirmasikan rate terbaru kepada admin sebelum membayar. Total yang tampil di kalkulator adalah hitungan awal; angka final adalah yang dikonfirmasi admin di WhatsApp."
+    },
+    {
+      "t": "Bahaya Menggunakan VPN Saat Akses PayPal",
+      "d": "Mengapa sistem keamanan PayPal sangat benci dengan perubahan alamat IP.",
+      "full": "VPN seringkali memberikan alamat IP yang sudah masuk daftar hitam (blacklist). Jika Anda login dengan VPN, sistem akan mencurigai adanya akses ilegal oleh hacker dan langsung melakukan pembatasan akun (limit). Selalu gunakan koneksi data seluler atau WiFi rumah yang stabil dan terlacak azBahaya Menggunakan VPN untuk Akses PayPal Menggunakan VPN untuk mengakses PayPal dapat menimbulkan berbagai risiko, termasuk kebocoran data dan ancaman terhadap privasi. Berikut adalah beberapa risiko yang mungkin terjadi Kebocoran Data VPN yang tidak terpercaya dapat mencatat aktivitas pengguna dan menyimpan data pribadi. Ini dapat menyebabkan kebocoran data yang berpotensi mengancam keamanan dan keamanan pengguna. Pelacakan Aktivitas: Beberapa VPN mungkin melacak aktivitas pengguna dan menyimpan data yang dapat digunakan untuk tujuan pemasaran atau analisis. Kebutuhan untuk VPN yang Terpercaya: Untuk menghindari risiko ini, penting untuk memilih penyedia VPN yang menggunakan protokol enkripsi modern dan memiliki kebijakan privasi yang jelas. Penting untuk mempertimbangkan risiko dan memilih VPN yang aman sebelum menggunakan layanan ini. Gunakan VPN dengan bijak dan selalu periksa keamanan dan kebijakan penyedia VPN."
+    },
+    {
+      "t": "Kenapa Saldo PayPal Tidak Bisa Diisi Langsung dari Rekening Indonesia?",
+      "d": "Penjelasan mengapa banyak pengguna Indonesia memakai jasa top up untuk mengisi saldo PayPal.",
+      "full": "Banyak pengguna baru mencari tombol isi saldo di akun PayPal mereka dan tidak menemukannya. Akun PayPal Indonesia umumnya tidak menyediakan fitur mengisi saldo langsung dari rekening bank lokal. Saldo PayPal bertambah ketika Anda menerima kiriman atau pembayaran dari akun PayPal lain. Alternatifnya adalah menautkan kartu debit atau kredit agar PayPal menarik dana saat Anda membayar, tetapi tidak semua kartu diterima dan setiap pembayaran dikonversi dengan kurs PayPal. Karena itu jasa top up menjadi pilihan praktis: Anda membayar Rupiah lewat bank atau e-wallet, lalu saldo USD dikirim ke email PayPal Anda dan siap dipakai."
+    },
+    {
+      "t": "Perbedaan Akun Paypal Personal Dan Bisnis",
+      "d": "Fitur dan manfaat akun Personal Dan Bisnis",
+      "full": "Perbedaan mendasar antara rekening PayPal Personal dan Bisnis terletak pada tujuan penggunaan dan kelengkapan fitur *merchant* yang ditawarkan, di mana akun Personal dirancang khusus bagi individu untuk kebutuhan transaksi sehari-hari seperti berbelanja *online* secara aman atau mengirim dan menerima dana dari teman dan keluarga secara kasual, sedangkan akun Bisnis ditujukan khusus untuk entitas usaha, pedagang, atau pekerja lepas profesional yang membutuhkan infrastruktur pembayaran komersial yang komprehensif. Keuntungan utama menggunakan akun Bisnis adalah kemampuan untuk beroperasi dan menerima pembayaran di bawah nama perusahaan atau merek dagang Anda sehingga secara signifikan meningkatkan kredibilitas di mata pelanggan, didukung oleh fitur-fitur lanjutan seperti pembuatan faktur (*invoicing*) profesional, pengaturan tagihan langganan otomatis, pelacakan analitik penjualan terperinci, serta kemampuan untuk memberikan hak akses terbatas kepada hingga 200 karyawan untuk mengelola rute keuangan tanpa harus membagikan kata sandi utama Anda. Selain itu, akun Bisnis memungkinkan Anda menerima berbagai metode pembayaran komersial—termasuk memproses kartu kredit atau debit pelanggan secara langsung di situs web Anda meskipun pembeli tidak memiliki akun PayPal—menjadikannya pilihan yang jauh lebih tangguh dan terukur (*scalable*) untuk memaksimalkan konversi penjualan dibandingkan akun Personal yang ruang lingkupnya lebih dibatasi untuk sekadar transaksi transfer personal (*peer-to-peer*) sederhana."
+    },
+    {
+      "t": "Aktivasi 2FA: Benteng Saldo Anda",
+      "d": "Cara mengaktifkan autentikasi dua faktor untuk mencegah pembajakan akun.",
+      "full": "Jangan hanya mengandalkan password. Aktifkan Two-Factor Authentication (2FA) menggunakan aplikasi seperti Google Authenticator. Dengan fitur ini, siapapun yang mengetahui password Anda tetap tidak bisa masuk tanpa kode unik yang dikirimkan ke perangkat pribadi Anda, menjaga saldo tetap aman dari peretasan."
+    },
+    {
+      "t": "Top Up PayPal via DANA, OVO, dan GoPay",
+      "d": "Cara membayar top up saldo PayPal memakai e-wallet tanpa perlu rekening bank.",
+      "full": "Anda tidak perlu rekening bank untuk top up saldo PayPal. Di kalkulator, pilih DANA, OVO, GoPay, atau ShopeePay pada kolom Bayar melalui, isi nominal USD dan email PayPal tujuan, lalu kirim pesanan ke admin. Setelah admin mengonfirmasi tujuan pembayaran, kirim dana dari aplikasi e-wallet Anda sesuai total yang disepakati dan simpan tangkapan layar bukti bayarnya. Pastikan saldo e-wallet mencukupi dan nominal yang dikirim sama persis dengan total pesanan agar validasi cepat. Setelah pembayaran tervalidasi, saldo dikirim ke email PayPal Anda."
+    },
+    {
+      "t": "Cara Ganti Nama Akun PayPal",
+      "d": "Langkah-langkah administrasi memperbaiki kesalahan penulisan nama di profil.",
+      "full": "Jika ada kesalahan satu atau dua huruf, Anda bisa mengajukan perubahan nama kecil di menu pengaturan. Namun jika perubahan besar, Anda wajib mengunggah foto KTP dan dokumen pendukung. Pastikan data profil sinkron dengan data rekening bank untuk kelancaran penarikan (WD)."
+    },
+    {
+      "t": "Strategi PayPal untuk Jualan Produk Digital",
+      "d": "Hindari sengketa saat jualan aset digital, kursus online, atau jasa desain.",
+      "full": "Penjualan produk digital memiliki risiko dispute tinggi karena tidak adanya resi fisik. Selalu sertakan link download di detail transaksi dan kirimkan konfirmasi via email kepada pembeli. Simpan semua log aktivitas sebagai bukti jika suatu saat pembeli melakukan klaim tidak sah."
+    },
+    {
+      "t": "Refund Policy: Hak Anda Sebagai Pengguna",
+      "d": "Ketahui kapan dana Anda bisa dikembalikan jika terjadi kesalahan pengiriman.",
+      "full": "Proses pengembalian dana (refund) bisa dilakukan maksimal dalam waktu 180 hari sejak transaksi. Dana refund akan kembali ke saldo asal (jika pakai saldo) atau ke limit kartu (jika pakai kartu). Di Done Cogel, kami menjamin refund 100% jika kesalahan murni dari pihak kami."
+    },
+    {
+      "t": "Tips Aman Top Up Saldo PayPal",
+      "d": "Hal yang perlu diperiksa sebelum membayar agar top up berjalan aman.",
+      "full": "Top up yang aman dimulai dari kebiasaan sederhana. Pastikan Anda menghubungi kontak resmi yang tertera di website, bukan nomor dari pesan tak dikenal. Konfirmasikan rate, total, dan tujuan pembayaran sebelum mengirim uang. Periksa ulang ejaan email PayPal tujuan, karena salah satu huruf saja membuat saldo terkirim ke akun lain. Jangan pernah membagikan kata sandi, kode OTP, atau akses login PayPal; top up tidak membutuhkannya. Simpan bukti bayar dan ID transaksi sampai saldo benar-benar masuk. Terakhir, buka PayPal hanya dari alamat resmi paypal.com atau aplikasi resminya saat memeriksa saldo."
+    },
+    {
+      "t": "Cara Mengamankan Akun PayPal dari Hacker",
+      "d": "Tips keamanan siber dasar untuk melindungi aset digital Anda.",
+      "full": "Selain mengaktifkan 2FA, selalu periksa URL browser sebelum login (pastikan alamat resmi paypal.com). Jangan pernah mengklik tautan dari email mencurigakan (phishing) yang berpura-pura meminta Anda memperbarui password. Tim keamanan Done Cogel selalu mengedukasi member untuk menjaga kerahasiaan data pribadi."
+    },
+    {
+      "t": "Pentingnya Menjaga Reputasi & Trust Score Akun",
+      "d": "Bagaimana algoritma bot PayPal menilai tingkat kepercayaan akun Anda.",
+      "full": "Setiap akun PayPal memiliki skor internal 'Trust'. Semakin lama umur akun dan semakin sering digunakan untuk transaksi legal tanpa ada dispute, maka skornya akan semakin naik. Akun dengan Trust Score yang tinggi jarang sekali terkena limitasi, meskipun tiba-tiba menerima jumlah dana yang besar."
+    },
+    {
+      "t": "Perbedaan Akun Personal, Premier, dan Business",
+      "d": "Pilih jenis akun PayPal yang paling sesuai dengan kebutuhan transaksi Anda.",
+      "full": "Akun Personal sangat cocok untuk sekadar belanja online biasa. Namun, akun Premier atau Business sangat disarankan jika Anda adalah freelancer yang menerima pembayaran dari klien luar negeri secara rutin. Melakukan upgrade jenis akun tidak dipungut biaya dan memberikan akses fitur tambahan seperti pembuatan invoice formal."
+    },
+    {
+      "t": "Berapa Saldo PayPal yang Perlu Di-top Up?",
+      "d": "Cara menghitung nominal top up agar saldo cukup untuk pembayaran Anda.",
+      "full": "Sebelum top up, hitung dulu kebutuhan Anda agar tidak kurang saat membayar. Lihat total akhir di halaman pembayaran tujuan, termasuk pajak dan ongkos kirim bila ada, dalam USD. Jika harga ditampilkan dalam mata uang lain, PayPal akan mengonversinya dengan kursnya sendiri, jadi sisakan sedikit selisih. Untuk langganan bulanan, pertimbangkan top up untuk beberapa bulan sekaligus agar tidak perlu memesan berulang. Setelah nominal USD ditentukan, masukkan ke kalkulator untuk melihat total Rupiah dengan rate Rp 18.500 per USD. Top up berikutnya bisa dilakukan kapan saja bila saldo mulai menipis."
+    }
+  ],
+  "helpItems": [
+    {
+      "t": "Cara Top Up PayPal"
+    },
+    {
+      "t": "Rate Top Up PayPal"
+    },
+    {
+      "t": "Metode Pembayaran"
+    },
+    {
+      "t": "Lacak Pesanan"
+    }
+  ],
+  "faqItems": [
+    {
+      "q": "Apa itu jasa top up saldo PayPal?",
+      "a": "Jasa top up saldo PayPal adalah layanan pengisian saldo: Anda membayar dalam Rupiah lewat transfer bank atau e-wallet, lalu saldo dalam USD dikirim ke email PayPal Anda."
+    },
+    {
+      "q": "Berapa rate top up saldo PayPal?",
+      "a": "Rate top up saldo PayPal adalah Rp 18.500 per 1 USD dan berlaku untuk semua nominal. Contoh: top up $10 berarti Rp 185.000. Rate dapat berubah, jadi konfirmasikan rate terbaru kepada admin sebelum membayar."
+    },
+    {
+      "q": "Berapa rate convert PayPal ke Rupiah?",
+      "a": "Untuk nominal di bawah $100, rate convert adalah Rp 14.000 per USD. Untuk nominal mulai $100 ke atas, rate dikonfirmasi langsung oleh admin via WhatsApp agar Anda mendapat penawaran terbaru."
+    },
+    {
+      "q": "Bagaimana cara menggunakan Jasa Bayar belanja luar negeri?",
+      "a": "Buka halaman Jasa Bayar, isi tautan produk atau halaman pembayaran dan total tagihannya, lalu kirim ke admin lewat WhatsApp. Admin mengonfirmasi total biaya dalam Rupiah dan membayarkan pesanan setelah pembayaran Anda diterima."
+    },
+    {
+      "q": "Berapa lama proses top up dan convert?",
+      "a": "Standar proses top up maupun convert adalah 5 hingga 15 menit setelah pembayaran atau saldo kami terima dan divalidasi. Durasi ini juga bergantung pada jam operasional dan kondisi jaringan bank atau e-wallet."
+    },
+    {
+      "q": "Metode pembayaran dan pencairan apa saja yang tersedia?",
+      "a": "Anda dapat membayar atau menerima pencairan lewat BCA, Mandiri, BNI, BRI, dan bank lainnya, atau lewat e-wallet DANA, OVO, GoPay, dan ShopeePay."
+    },
+    {
+      "q": "Apa yang perlu disiapkan untuk top up atau convert?",
+      "a": "Cukup alamat email akun PayPal Anda yang aktif dan rekening bank atau e-wallet Rupiah. Kami tidak pernah meminta kata sandi atau kode OTP PayPal Anda."
+    },
+    {
+      "q": "Apakah transaksi di sini aman?",
+      "a": "Kami menggunakan akun PayPal yang sudah terverifikasi penuh dengan sumber saldo yang legal. Setiap pesanan memiliki ID transaksi yang dapat Anda lacak di halaman Lacak Pesanan."
+    }
+  ],
+  "tutorials": [
+    {
+      "t": "Cek Email PayPal",
+      "d": "Cara menemukan alamat email PayPal yang benar untuk menerima top up."
+    },
+    {
+      "t": "Hitung Total Top Up",
+      "d": "Masukkan nominal USD di kalkulator untuk melihat total dengan rate Rp 18.500."
+    },
+    {
+      "t": "Kirim Pesanan",
+      "d": "Lanjutkan ke WhatsApp dan konfirmasi pesanan top up dengan admin."
+    },
+    {
+      "t": "Kirim Bukti Bayar",
+      "d": "Bayar lewat bank atau e-wallet, lalu kirim bukti bayar ke admin."
+    },
+    {
+      "t": "Lacak Pesanan Top Up",
+      "d": "Pantau status pesanan memakai ID transaksi di halaman Lacak Pesanan."
+    },
+    {
+      "t": "Cek Saldo Masuk",
+      "d": "Cara memeriksa saldo yang masuk di aktivitas akun PayPal Anda."
+    }
+  ],
+  "education": [
+    {
+      "t": "Panduan Lengkap Top Up Saldo PayPal di Indonesia",
+      "full": "Top up saldo PayPal adalah layanan pengisian saldo: Anda membayar dalam Rupiah, lalu saldo dalam USD dikirim ke akun PayPal Anda. Layanan ini dipakai oleh pengguna yang perlu saldo PayPal untuk membayar langganan, belanja di toko luar negeri, atau membayar tagihan, tetapi tidak dapat mengisi saldo langsung dari rekening bank lokal.\n\nYang perlu Anda siapkan hanya dua hal: akun PayPal yang aktif beserta alamat emailnya, dan metode pembayaran Rupiah seperti BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, atau ShopeePay.\n\nAlurnya: masukkan nominal USD di kalkulator, lihat total pembayaran dengan rate Rp 18.500 per USD, isi email PayPal tujuan, lalu lanjutkan ke WhatsApp. Admin mengonfirmasi pesanan dan tujuan pembayaran. Setelah Anda membayar dan pembayaran tervalidasi, saldo dikirim ke email PayPal Anda, umumnya dalam 5–15 menit pada jam operasional.\n\nSetiap pesanan mendapat ID transaksi. Simpan ID tersebut untuk memantau status di halaman Lacak Pesanan atau saat menghubungi admin."
+    },
+    {
+      "t": "Memahami Rate Top Up dan Cara Menghitung Total Pembayaran",
+      "full": "Rate top up adalah jumlah Rupiah yang Anda bayar untuk setiap 1 USD saldo PayPal. Rate top up saldo PayPal saat ini Rp 18.500 per USD dan sama untuk semua nominal.\n\nRumusnya: total bayar = nominal USD × 18.500. Beberapa contoh: $5 = Rp 92.500, $10 = Rp 185.000, $25 = Rp 462.500, $50 = Rp 925.000, $100 = Rp 1.850.000.\n\nRate jasa top up tidak sama dengan kurs yang Anda lihat di berita atau aplikasi bank. Kurs tersebut adalah kurs tengah pasar, sedangkan rate top up sudah mencakup penyediaan saldo dan proses pengirimannya.\n\nRate dapat berubah mengikuti kondisi pasar. Kalkulator di website memberi hitungan awal; angka yang berlaku adalah yang dikonfirmasi admin saat Anda memesan. Bayarlah sesuai total yang dikonfirmasi agar pembayaran cepat tervalidasi."
+    },
+    {
+      "t": "Keamanan Top Up: Data yang Boleh dan Tidak Boleh Dibagikan",
+      "full": "Untuk top up saldo PayPal, satu-satunya data akun yang dibutuhkan adalah alamat email PayPal Anda. Saldo dikirim ke email itu, sama seperti orang lain mengirim uang kepada Anda.\n\nData yang tidak pernah diperlukan: kata sandi PayPal, kode OTP, kode keamanan dari aplikasi autentikasi, atau akses login ke email Anda. Jika ada pihak yang memintanya dengan alasan top up, hentikan transaksi.\n\nSebelum membayar, cocokkan tiga hal dengan admin: rate, total pembayaran, dan tujuan pembayaran. Periksa ulang ejaan email PayPal tujuan. Setelah membayar, simpan bukti bayar dan ID transaksi sampai saldo masuk.\n\nSaat memeriksa saldo, buka PayPal dari alamat resmi paypal.com atau aplikasi resminya, bukan dari tautan yang dikirim lewat pesan. Aktifkan verifikasi dua langkah di akun PayPal Anda agar saldo tetap aman setelah top up."
+    }
+  ],
+  "about": [
+    "Jasa top up saldo PayPal terpercaya, aman, dan cepat di Indonesia.",
+    "Menjadi pilihan utama talenta digital, freelancer, dan pelaku bisnis kreatif di Indonesia untuk mengisi saldo PayPal dengan mudah.",
+    "Menyediakan rate top up yang jelas, proses yang cepat, menjaga legalitas aliran saldo 100%, serta memberikan edukasi seputar penggunaan PayPal.",
+    "Transaksi Sukses",
+    "Member Aktif",
+    "Rata-rata Proses",
+    "Clean & Legal Funds"
+  ],
+  "tos": []
+}

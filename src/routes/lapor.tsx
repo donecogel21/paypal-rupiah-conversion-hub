@@ -1,0 +1,10 @@
+import { usePreferences } from '@/components/preferences';
+import { createFileRoute } from '@tanstack/react-router';
+import { useState } from 'react';
+import { MessageCircle, ArrowUpRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { PageHeading } from '@/components/site';
+import { pageMetadata } from '@/lib/metadata';
+import { whatsappUrl } from '@/lib/paypal';
+export const Route=createFileRoute('/lapor')({head:()=>pageMetadata('Keluhan Pelanggan','Sampaikan kendala top up saldo PayPal, saldo belum masuk, atau saran kepada admin Done Cogel.', '/lapor'),component:Page});
+function Page(){ const { tr } = usePreferences(); const [cat,setCat]=useState('Masalah Transaksi');const [msg,setMsg]=useState('');return <main className="site-width"><PageHeading eyebrow="BANTUAN PELANGGAN" title={tr("Sampaikan keluhan Anda")} description="Kirim rincian kendala Anda langsung kepada admin untuk ditindaklanjuti."/><form className="contact-form" onSubmit={e=>{e.preventDefault();window.open(whatsappUrl(`Keluhan Done Cogel\nKategori: ${cat}\n${msg}\nSaya akan melampirkan bukti transaksi di chat.`),'_blank','noopener,noreferrer');}}><label htmlFor="category">{tr("Kategori keluhan")}</label><select id="category" value={cat} onChange={e=>setCat(e.target.value)}>{['Masalah Transaksi','Saldo Belum Masuk','Saran & Masukan'].map(c=><option key={tr(c)}>{tr(c)}</option>)}</select><label htmlFor="message">{tr("Rincian keluhan")}</label><textarea id="message" rows={6} required value={msg} onChange={e=>setMsg(e.target.value)} placeholder={tr("Sertakan nomor pesanan dan rincian kendala Anda…")}/><p className="subtle-note">{tr("Bukti foto dapat dilampirkan langsung dalam chat dengan admin. Jangan sertakan kata sandi atau OTP.")}</p><Button type="submit"><MessageCircle/>{tr("Kirim keluhan via WhatsApp")} <ArrowUpRight/></Button></form></main>;}
