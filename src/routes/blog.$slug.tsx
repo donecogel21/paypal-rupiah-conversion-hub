@@ -26,6 +26,7 @@ export const Route = createFileRoute('/blog/$slug')({
         { property: 'og:type', content: 'article' },
         { property: 'og:url', content: url },
         { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'robots', content: 'noindex, follow' },
       ],
       links: [{ rel: 'canonical', href: url }],
       scripts: [
