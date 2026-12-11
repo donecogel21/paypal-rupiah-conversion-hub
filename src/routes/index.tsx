@@ -18,18 +18,18 @@ import content from '@/data/source-content.json';
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: 'Jasa Top Up & Convert PayPal Terpercaya — JasaTopPay' },
+      { title: 'Jasa Top Up Saldo PayPal, Convert & Jasa Bayar — JasaTopPay' },
       {
         name: 'description',
         content:
-          'Jasa top up dan convert PayPal terpercaya: top up rate Rp 18.500 per USD, convert PayPal ke Rupiah, dan jasa bayar belanja luar negeri. Bayar lewat BCA, Mandiri, BRI, DANA, OVO, atau GoPay dalam 5–15 menit.',
+          'Jasa top up saldo PayPal rate Rp 18.500 per USD, jasa convert PayPal ke Rupiah, dan jasa bayar belanja luar negeri. Bayar lewat BCA, Mandiri, BRI, DANA, OVO, atau GoPay dalam 5–15 menit.',
       },
       {
         name: 'keywords',
         content:
           'jasa top up saldo paypal, top up paypal, isi saldo paypal, beli saldo paypal, jasa bayar, jasa bayar belanja, jasa convert paypal, convert paypal ke rupiah, top up paypal via dana, top up paypal via bca, jasatoppay, done cogel',
       },
-      { property: 'og:title', content: 'Jasa Top Up & Convert PayPal Terpercaya — JasaTopPay' },
+      { property: 'og:title', content: 'Jasa Top Up Saldo PayPal, Convert & Jasa Bayar — JasaTopPay' },
       {
         property: 'og:description',
         content:
@@ -50,19 +50,6 @@ export const Route = createFileRoute('/')({
           alternateName: ['Done Cogel', 'TransferCepat'],
           url: `${SITE_URL}/`,
           inLanguage: 'id',
-        }),
-      },
-      {
-        type: 'application/ld+json',
-        children: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'FinancialService',
-          name: 'JasaTopPay (Done Cogel)',
-          description: 'Jasa top up saldo PayPal, convert PayPal ke Rupiah, dan jasa bayar belanja luar negeri.',
-          url: `${SITE_URL}/`,
-          areaServed: 'ID',
-          email: 'support@donecogel.com',
-          sameAs: [TELEGRAM_URL],
         }),
       },
       {

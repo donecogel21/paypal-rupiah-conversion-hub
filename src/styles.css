@@ -28,7 +28,7 @@
   --color-telegram: var(--telegram);
   --color-telegram-foreground: var(--on-strong);
   --color-gold: var(--gold);
-  --color-gold-foreground: var(--on-strong);
+  --color-gold-foreground: var(--ink);
   --radius-md: 12px;
   --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-display: 'Playfair Display', Georgia, serif;
@@ -662,44 +662,3 @@ h1 em, h2 em { font-family: var(--font-accent); font-style: italic; font-weight:
 .article-section h2 { font-size: clamp(24px, 3vw, 30px); margin-top: 10px; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-/* Bold palette: vivid blue, crisp white, bright red (the --gold token now carries the red accent) */
-:root {
-  --ink: oklch(.2 .06 262);
-  --on-strong: oklch(1 0 0);
-  --gold: oklch(.6 .23 25);
-  --gold-deep: oklch(.52 .22 25);
-  --gold-soft: oklch(.96 .03 20);
-  --gradient-gold: linear-gradient(120deg, oklch(.58 .24 25), oklch(.68 .2 35) 50%, oklch(.55 .22 15));
-  --background: oklch(1 0 0);
-  --primary: oklch(.5 .22 262);
-  --secondary: oklch(.96 .025 255);
-  --muted: oklch(.97 .012 255);
-  --muted-foreground: oklch(.45 .05 262);
-  --accent: oklch(.95 .04 255);
-  --border: oklch(.9 .03 258);
-  --hero-bg: oklch(.3 .16 262);
-  --hero-bg-2: oklch(.45 .22 264);
-  --hero-muted: oklch(.88 .04 260);
-  --hero-line: oklch(1 0 0 / .22);
-  --shadow: 0 24px 60px -20px oklch(.4 .18 262 / .3), 0 0 0 1px oklch(.5 .22 262 / .1);
-  --backdrop-line: oklch(.5 .22 262 / .05);
-}
-.dark {
-  --gold: oklch(.66 .22 25);
-  --primary: oklch(.68 .17 258);
-  --primary-foreground: oklch(1 0 0);
-  --background: oklch(.17 .05 262);
-  --card: oklch(.22 .06 262);
-  --hero-bg: oklch(.15 .06 262);
-  --hero-bg-2: oklch(.28 .14 264);
-}
-.brand-mark, .rate-pill, .bento-3, .bento-0 .bento-icon, .cta-band, .article-cta a, .progress-current .progress-dot,
-.order-code, .service-duo a:first-child, .step-number { color: var(--on-strong); }
-.bento-3 p, .bento-3 h3, .cta-band p, .cta-band h2, .service-duo a:first-child p, .service-duo a:first-child span { color: var(--on-strong); }
-.cta-band [data-slot="button"] { background: var(--on-strong); color: var(--primary); }
-.eyebrow { color: var(--gold-deep); background: var(--gold-soft); }
-.hero .cv-ticker li svg { color: oklch(.8 .15 25); }
-.hero .hero-badge { color: var(--on-strong); background: oklch(.6 .23 25); border-color: transparent; }
-.hero h1 em { background: linear-gradient(120deg, oklch(.78 .17 22), oklch(.9 .09 30)); background-clip: text; color: transparent; }
-.bento-0 p { color: var(--hero-muted); }
