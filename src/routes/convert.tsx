@@ -10,7 +10,7 @@ import { usePreferences } from '@/components/preferences';
 import { articles } from '@/lib/articles';
 import { pageMetadata, SITE_URL } from '@/lib/metadata';
 
-const TITLE = 'Convert PayPal ke Rupiah';
+const TITLE = 'Jasa Convert PayPal ke Rupiah Terpercaya';
 const DESCRIPTION = 'Convert saldo PayPal ke Rupiah via Teman & Keluarga (Friends & Family) dan cairkan ke BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, atau ShopeePay dalam 5–15 menit. Layanan independen, tidak terafiliasi dengan PayPal.';
 
 export const Route = createFileRoute('/convert')({
