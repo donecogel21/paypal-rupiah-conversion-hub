@@ -46,26 +46,3 @@ export function relatedArticles(article: Article, count = 3) {
 }
 
 export const readingMinutes = (body: string) => Math.max(1, Math.round(body.split(/\s+/).length / 200));
-
-export type ArticleSection = { id: string; title: string; heading: boolean; paragraphs: string[] };
-
-/** Splits an article body into sections for the table of contents. "## " lines start a section;
- *  bodies without them get one section per paragraph, titled by its opening words. */
-export function articleSections(body: string): ArticleSection[] {
-  const blocks = body.split(/\n\n+/).map((b) => b.trim()).filter(Boolean);
-  const sections: ArticleSection[] = [];
-  if (blocks.some((b) => b.startsWith('## '))) {
-    for (const b of blocks) {
-      const last = sections[sections.length - 1];
-      if (b.startsWith('## ')) { const title = b.slice(3).trim(); sections.push({ id: `bagian-${sections.length + 1}`, title, heading: true, paragraphs: [] }); }
-      else if (last) last.paragraphs.push(b);
-      else sections.push({ id: 'pengantar', title: 'Pengantar', heading: false, paragraphs: [b] });
-    }
-    return sections;
-  }
-  return blocks.map((b, i) => {
-    const sentence = b.split(/(?<=[.!?])\s/)[0] ?? b;
-    const title = sentence.length > 70 ? `${sentence.slice(0, 67).trimEnd()}…` : sentence;
-    return { id: `bagian-${i + 1}`, title, heading: false, paragraphs: [b] };
-  });
-}

@@ -1,9 +1,9 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
-import { ArrowRight, ChevronRight, Clock, ListOrdered } from 'lucide-react';
+import { ArrowRight, ChevronRight, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ArticleCard } from '@/components/content-page';
 import { usePreferences } from '@/components/preferences';
-import { articleSections, findArticle, readingMinutes, relatedArticles } from '@/lib/articles';
+import { findArticle, readingMinutes, relatedArticles } from '@/lib/articles';
 import { SITE_URL } from '@/lib/metadata';
 import { rupiah, TOPUP_RATE } from '@/lib/paypal';
 
@@ -26,7 +26,6 @@ export const Route = createFileRoute('/blog/$slug')({
         { property: 'og:type', content: 'article' },
         { property: 'og:url', content: url },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'robots', content: 'noindex, follow' },
       ],
       links: [{ rel: 'canonical', href: url }],
       scripts: [
@@ -70,7 +69,7 @@ export const Route = createFileRoute('/blog/$slug')({
 function ArticlePage() {
   const { tr } = usePreferences();
   const { article, related } = Route.useLoaderData();
-  const sections = articleSections(tr(article.body).replace(/\*+/g, ''));
+  const body = tr(article.body).replace(/\*+/g, '');
 
   return (
     <main className="site-width section">
@@ -83,17 +82,8 @@ function ArticlePage() {
         <h1>{tr(article.title)}</h1>
         <p className="article-lead">{tr(article.description)}</p>
         <p className="article-meta"><Clock size={13} />{readingMinutes(article.body)} {tr('menit baca')} · Done Cogel</p>
-        <nav className="toc" aria-labelledby="toc-title">
-          <h2 id="toc-title"><ListOrdered size={18} />{tr('Daftar isi')}</h2>
-          <ol>{sections.map((sec) => <li key={sec.id}><a href={`#${sec.id}`}>{sec.title}</a></li>)}</ol>
-        </nav>
         <div className="article-body">
-          {sections.map((sec) => (
-            <section key={sec.id} id={sec.id} className="article-section">
-              {sec.heading && <h2>{sec.title}</h2>}
-              {sec.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-            </section>
-          ))}
+          {body.split(/\n\n+/).map((p, i) => <p key={i}>{p}</p>)}
         </div>
         <aside className="article-cta">
           <div>

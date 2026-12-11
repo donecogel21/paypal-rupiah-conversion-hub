@@ -3,9 +3,6 @@ import { useState, type FormEvent } from 'react';
 import { ArrowRight, BookOpen, Gamepad2, GraduationCap, MessageCircle, Receipt, Repeat, ShoppingBag, Store } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PageHeading } from '@/components/site';
-import { FloatingCoins, Ticker, useReveal } from '@/components/motion';
-
-const JB_TICKER = ['eBay', 'Amazon', 'Etsy', 'Netflix', 'Spotify', 'Canva', 'Zoom', 'Steam', 'Udemy', 'Coursera', 'Hosting & domain', 'Invoice freelance'];
 import { usePreferences } from '@/components/preferences';
 import { pageMetadata } from '@/lib/metadata';
 import { whatsappUrl } from '@/lib/paypal';
@@ -38,7 +35,6 @@ function PayForMePage() {
   const [url, setUrl] = useState('');
   const [amount, setAmount] = useState('');
   const [note, setNote] = useState('');
-  useReveal();
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -47,25 +43,22 @@ function PayForMePage() {
   };
 
   return (
-    <main className="site-width section cv-page">
-      <FloatingCoins />
-      <div className="cv-rise"><PageHeading eyebrow="JASA BAYAR BELANJA" title={TITLE} description="Tidak punya kartu atau saldo untuk checkout di website luar negeri? Kirim tautannya, admin yang membayarkan." /></div>
+    <main className="site-width section">
+      <PageHeading eyebrow="JASA BAYAR BELANJA" title={TITLE} description="Tidak punya kartu atau saldo untuk checkout di website luar negeri? Kirim tautannya, admin yang membayarkan." />
 
-      <Ticker items={JB_TICKER.map((t) => tr(t))} label={tr('Contoh yang bisa dibayarkan')} />
-
-      <div className="account-grid cv-rise cv-d1">
+      <div className="account-grid">
         <div>
           <div className="article-grid">
-            {ITEMS.map((item, i) => (
-              <article key={item.t} className="article-card cv-point jb-card" style={{ ['--i' as string]: i }}>
-                <item.icon size={24} className="text-primary cv-icon" />
+            {ITEMS.map((item) => (
+              <article key={item.t} className="article-card">
+                <item.icon size={24} className="text-primary" />
                 <h3>{tr(item.t)}</h3>
                 <p>{tr(item.d)}</p>
               </article>
             ))}
           </div>
           <h2 className="sub-heading">{tr('Cara kerjanya')}</h2>
-          <ol className="steps-grid reveal stagger">
+          <ol className="steps-grid">
             {STEPS.map((s, i) => (
               <li key={s.t}>
                 <span className="step-number">{i + 1}</span>
@@ -77,7 +70,7 @@ function PayForMePage() {
           <p className="subtle-note pay-note">{tr('Biaya jasa dikonfirmasi admin sebelum Anda membayar. Kami tidak memerlukan kata sandi akun toko maupun akun PayPal Anda. Pembelian mengikuti ketentuan toko yang bersangkutan dan hukum yang berlaku.')}</p>
         </div>
 
-        <form className="panel form-stack tp-calc" onSubmit={submit} aria-labelledby="pay-form-title">
+        <form className="panel form-stack" onSubmit={submit} aria-labelledby="pay-form-title">
           <h2 id="pay-form-title"><ShoppingBag size={20} /> {tr('Minta dibayarkan')}</h2>
           <label className="field"><span>{tr('Tautan halaman atau produk')}</span>
             <input type="url" required maxLength={500} placeholder="https://" value={url} onChange={(e) => setUrl(e.target.value)} /></label>

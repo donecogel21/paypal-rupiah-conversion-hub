@@ -10,9 +10,6 @@ import { Calculator } from '@/components/calculator';
 import { TopupFlow } from '@/components/topup-flow';
 import { TELEGRAM_URL, rupiah } from '@/lib/paypal';
 import { useRates } from '@/lib/rates';
-import { Ticker, useReveal } from '@/components/motion';
-
-const HOME_TICKER = ['Rate Rp 18.500 / USD', 'Proses 5–15 menit', 'BCA', 'Mandiri', 'BNI', 'BRI', 'DANA', 'OVO', 'GoPay', 'ShopeePay', 'Pesanan bisa dilacak', 'Tanpa kata sandi PayPal'];
 import content from '@/data/source-content.json';
 
 export const Route = createFileRoute('/')({
@@ -81,7 +78,6 @@ const ABOUT_SERVICE = [
 function Home() {
   const { tr } = usePreferences();
   const rates = useRates();
-  useReveal();
 
   return (
     <>
@@ -91,7 +87,7 @@ function Home() {
           {['$', 'Rp', '$', 'Rp', '$', 'Rp', '$'].map((c, i) => <span key={i} className={`hero-coin hero-coin-${i}`}>{c}</span>)}
         </div>
         <div className="site-width hero-grid">
-          <div className="hero-copy cv-rise">
+          <div className="hero-copy">
             <span className="hero-badge"><ShieldCheck size={14} />{tr("JASA TOP UP SALDO PAYPAL TERPERCAYA")}</span>
             <h1>{tr("Top up saldo PayPal.")} <em>{tr("Cepat. Mudah.")} {tr("Terpercaya.")}</em></h1>
             <p>{tr("Isi saldo PayPal Anda dengan rate Rp 18.500 per USD. Bayar pakai transfer bank atau e-wallet lokal, saldo dikirim langsung ke email PayPal Anda.")}</p>
@@ -107,7 +103,7 @@ function Home() {
               <Button asChild size="lg" variant="ghost"><Link to="/lacak"><Search />{tr("Lacak Pesanan")}</Link></Button>
             </div>
           </div>
-          <div className="cv-rise cv-d1 tp-calc"><Calculator /></div>
+          <Calculator />
         </div>
         <div className="site-width payment-strip">
           <span>{tr("Bayar top up lewat bank")} {tr("dan e-wallet favorit Anda")}</span>
@@ -115,17 +111,16 @@ function Home() {
             {['BCA', 'Mandiri', 'BNI', 'BRI', 'DANA', 'OVO', 'GoPay', 'ShopeePay'].map((m) => <li key={m}>{m}</li>)}
           </ul>
         </div>
-        <div className="site-width"><Ticker items={HOME_TICKER.map((t) => tr(t))} label={tr('Ringkasan layanan top up')} /></div>
       </section>
 
-      <div className="reveal"><BenefitsSection /></div>
+      <BenefitsSection />
 
       <section className="section site-width" aria-labelledby="services-title">
         <div className="section-heading">
           <span className="eyebrow">{tr("LAYANAN KAMI")}</span>
           <h2 id="services-title">{tr("Tiga layanan untuk kebutuhan PayPal Anda.")}</h2>
         </div>
-        <div className="service-duo reveal stagger">
+        <div className="service-duo">
           <a href="#kalkulator">
             <h3>{tr("Top Up Saldo PayPal")}</h3>
             <p>{tr("Saldo dikirim ke akun PayPal Anda dengan rate")} {rupiah(rates.topup_rate)} {tr("per USD.")}</p>
@@ -150,7 +145,7 @@ function Home() {
           <h2 id="about-service-title">{tr("Penjelasan tentang jasa PayPal ini.")}</h2>
           <p>{tr("Hal yang perlu Anda ketahui sebelum memakai layanan kami.")}</p>
         </div>
-        <div className="explain-grid reveal stagger">
+        <div className="explain-grid">
           {ABOUT_SERVICE.map((item, i) => (
             <article key={item.q}>
               <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -161,9 +156,9 @@ function Home() {
         </div>
       </section>
 
-      <div className="reveal"><TopupFlow /></div>
+      <TopupFlow />
 
-      <div className="reveal"><TelegramSection /></div>
+      <TelegramSection />
 
       <section className="section site-width">
         <div className="section-heading section-heading-row">
@@ -173,7 +168,7 @@ function Home() {
           </div>
           <Button asChild variant="outline"><Link to="/blog">{tr("Semua artikel")} <ArrowRight /></Link></Button>
         </div>
-        <div className="article-grid reveal stagger">
+        <div className="article-grid">
           {blogArticles.slice(0, 6).map((a) => <ArticleCard key={a.slug} article={a} />)}
         </div>
       </section>
@@ -195,7 +190,7 @@ function Home() {
       </section>
 
       <section className="site-width">
-        <div className="cta-band reveal tp-pulse">
+        <div className="cta-band">
           <div>
             <Zap size={22} />
             <h2>{tr("Siap mengisi saldo PayPal Anda?")}</h2>

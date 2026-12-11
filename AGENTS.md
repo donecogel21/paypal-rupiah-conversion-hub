@@ -32,7 +32,7 @@ use the editor.
 - Keep public content in TanStack leaf routes with unique metadata; shared navigation and footer belong in the root layout so every page stays consistent.
 - Keep the top up rate, price calculation and contact destinations in the browser-safe PayPal utility (src/lib/paypal.ts) with tests, and read the rate from there in code, so a rate change is one verifiable edit.
 - Services offered are top up and the pay-for-me page (/jasa-bayar), whose requests go to the admin by WhatsApp and are not stored. Retired service pages stay as route files that permanently redirect to the home page, so old links and search results do not 404.
-- Every article has its own page at /blog/$slug built from src/lib/articles.ts; topic labels for the imported blog articles are matched by position, so change both together. The sitemap lists only INDEXED_PAGES from src/lib/metadata.ts; pageMetadata adds noindex to any other path.
+- Every article has its own page at /blog/$slug built from src/lib/articles.ts; topic labels for the imported blog articles are matched by position, so change both together. The sitemap route lists articles from the same module.
 - Orders, reviews, profiles and roles live in Lovable Cloud. Orders are created and tracked through the create_order and track_order database functions so guests never read the orders table; admin actions rely on has_role policies, never on client checks.
 - Admin accounts come from the admin_emails table through the signup trigger; never hard-code credentials.
 - Reviews must be real: never seed or generate reviews, and never add AggregateRating markup from invented numbers.
@@ -44,5 +44,5 @@ use the editor.
 - Keep editorial articles in a typed bilingual data module with stable slugs and individual leaf routes so both languages remain directly discoverable.
 - Use a shared React preferences context for UI translations and themes; initialize browser preferences after hydration and retain browser-local display choices only.
 - Public sign-up and header/footer login links are removed per owner request; /auth stays as an unlinked login page for admins only.
-- Page motion (Ticker, FloatingCoins, useReveal) lives in src/components/motion.tsx; motion classes (cv-*, tp-*, reveal) live in src/styles.css and must be disabled under prefers-reduced-motion.
+- Convert page motion classes (cv-*) live in src/styles.css and must be disabled under prefers-reduced-motion.
 - Google sign-in calls lovable.auth.signInWithOAuth from src/integrations/lovable, never supabase.auth.signInWithOAuth, which fails with "missing OAuth secret" on Lovable Cloud.
