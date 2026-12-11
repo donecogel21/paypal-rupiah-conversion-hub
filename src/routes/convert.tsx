@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, BadgeDollarSign, Globe2, Info, Landmark, ShieldCheck, Sparkles, Timer, Zap } from 'lucide-react';
+import { ArrowRight, Globe2, Info, Landmark, ShieldCheck, Timer } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ConvertCalculator } from '@/components/convert-calculator';
 import { ConvertFlow } from '@/components/convert-flow';
 import { ArticleCard } from '@/components/content-page';
 import { PageHeading } from '@/components/site';
+import { FloatingCoins, Ticker } from '@/components/motion';
 import { usePreferences } from '@/components/preferences';
 import { articles } from '@/lib/articles';
 import { pageMetadata, SITE_URL } from '@/lib/metadata';
@@ -43,42 +44,16 @@ const POINTS = [
 
 const TICKER = ['PayPal → Rupiah', 'Cair 5–15 menit', 'BCA', 'Mandiri', 'BNI', 'BRI', 'DANA', 'OVO', 'GoPay', 'ShopeePay', 'Wajib Teman & Keluarga', 'Layanan independen'];
 
-function ConvertTicker() {
-  const { tr } = usePreferences();
-  const items = TICKER.map((t) => tr(t));
-  return (
-    <div className="cv-ticker" aria-label={tr('Ringkasan layanan convert')}>
-      <div className="cv-ticker-track">
-        {[0, 1].map((copy) => (
-          <ul key={copy} aria-hidden={copy === 1 ? true : undefined}>
-            {items.map((t, i) => (
-              <li key={t}>{i % 3 === 0 ? <Zap size={14} /> : i % 3 === 1 ? <BadgeDollarSign size={14} /> : <Sparkles size={14} />}{t}</li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ConvertCoins() {
-  return (
-    <div className="cv-coins" aria-hidden="true">
-      {['$', 'Rp', '$', 'Rp', '$', 'Rp'].map((c, i) => <span key={i} style={{ ['--i' as string]: i }}>{c}</span>)}
-    </div>
-  );
-}
-
 function ConvertPage() {
   const { tr } = usePreferences();
   const related = articles.filter((a) => a.topic === 'Convert PayPal');
 
   return (
     <main className="site-width section cv-page">
-      <ConvertCoins />
+      <FloatingCoins />
       <div className="cv-rise"><PageHeading eyebrow="CONVERT PAYPAL" title={TITLE} description="Ubah saldo PayPal hasil pembayaran dari luar negeri menjadi Rupiah di rekening atau e-wallet Anda." /></div>
 
-      <ConvertTicker />
+      <Ticker items={TICKER.map((t) => tr(t))} label={tr('Ringkasan layanan convert')} />
 
       <p className="disclaimer-note" role="note"><Info size={18} aria-hidden="true" /><span>{tr('Jasa convert ini adalah layanan independen. Kami tidak terafiliasi, tidak disponsori, dan tidak didukung oleh PayPal. PayPal adalah merek dagang milik PayPal, Inc.')}</span></p>
 
