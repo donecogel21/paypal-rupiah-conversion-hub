@@ -124,5 +124,40 @@
     "description": "Enam hal yang perlu disiapkan sebelum convert saldo PayPal agar Rupiah cair tanpa hambatan.",
     "topic": "Convert PayPal",
     "body": "Convert saldo PayPal ke Rupiah berjalan lancar jika semuanya disiapkan sebelum saldo dikirim. Gunakan daftar periksa berikut setiap kali Anda akan convert.\n\n1. Pastikan saldo sudah tersedia. Saldo yang masih berstatus tertunda (pending) atau sedang dalam sengketa belum bisa dikirim. Tunggu sampai saldo benar-benar tersedia di akun Anda.\n\n2. Hitung dulu di kalkulator. Untuk nominal di bawah $100, rate yang tampil adalah Rp 14.000 per USD, misalnya $50 menjadi Rp 700.000. Untuk nominal mulai $100, rate dikonfirmasi admin sebelum Anda mengirim.\n\n3. Siapkan tujuan pencairan. Rupiah bisa dicairkan ke BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, atau ShopeePay. Periksa nomor rekening atau nomor e-wallet dan nama pemiliknya, karena salah satu angka saja bisa membuat transfer gagal.\n\n4. Buat pesanan dan simpan ID transaksi. Setiap pesanan convert mendapat ID yang bisa dipakai di halaman Lacak Pesanan untuk memantau statusnya.\n\n5. Konfirmasi ke admin lewat WhatsApp. Cocokkan rate, total Rupiah yang akan diterima, dan email PayPal tujuan. Kirim saldo hanya ke email yang dikonfirmasi admin dari kontak resmi di website.\n\n6. Kirim sebagai Teman & Keluarga dan simpan buktinya. Kirim tangkapan layar bukti pengiriman ke admin, lalu simpan sampai Rupiah masuk ke rekening atau e-wallet Anda.\n\nSatu hal yang tidak pernah perlu Anda siapkan: kata sandi atau kode OTP. Admin tidak pernah memintanya."
+  },
+  {
+    "slug": "panduan-lengkap-membuat-akun-paypal-indonesia",
+    "title": "Panduan Lengkap Membuat Akun PayPal di Indonesia",
+    "description": "Langkah membuat akun PayPal Personal atau Bisnis dari Indonesia, data yang disiapkan, dan cara mengamankannya sejak awal.",
+    "topic": "Panduan Dasar",
+    "body": "## Pilih jenis akun yang tepat\n\nPayPal menyediakan akun Personal untuk belanja dan menerima kiriman dari teman, serta akun Bisnis untuk penjual, freelancer, dan perusahaan. Jika Anda sering menerima pembayaran dari klien luar negeri, akun Bisnis memberi fitur invoice dan laporan yang lebih lengkap.\n\n## Data yang perlu disiapkan\n\nSiapkan alamat email aktif, nomor ponsel Indonesia, nama sesuai KTP, alamat lengkap, dan tanggal lahir. Nama dan data di akun sebaiknya sama dengan identitas resmi karena PayPal bisa meminta verifikasi di kemudian hari.\n\n## Langkah pendaftaran\n\nBuka paypal.com, pilih Daftar, tentukan jenis akun, lalu isi data sesuai formulir. Konfirmasi email lewat tautan yang dikirim PayPal dan konfirmasi nomor ponsel lewat kode SMS.\n\n## Amankan akun sejak hari pertama\n\nAktifkan verifikasi dua langkah, gunakan kata sandi unik, dan jangan pernah membagikan kode OTP kepada siapa pun, termasuk penyedia jasa. Done Cogel hanya membutuhkan email PayPal Anda, bukan kata sandi."
+  },
+  {
+    "slug": "cara-menghindari-penipuan-paypal",
+    "title": "Cara Menghindari Penipuan PayPal yang Sering Terjadi",
+    "description": "Kenali modus penipuan PayPal seperti email palsu, permintaan OTP, dan pembayaran Teman & Keluarga dari orang asing, beserta cara menghindarinya.",
+    "topic": "Keamanan Akun",
+    "body": "## Email dan tautan palsu\n\nPenipu sering mengirim email yang tampak seperti dari PayPal dan meminta Anda masuk lewat tautan tertentu. Selalu periksa alamat pengirim dan buka PayPal langsung dari aplikasi atau dengan mengetik paypal.com sendiri.\n\n## Permintaan kode OTP\n\nTidak ada pihak resmi yang perlu kode OTP Anda. Siapa pun yang meminta kode tersebut, dengan alasan apa pun, sedang mencoba mengambil alih akun Anda.\n\n## Pembayaran yang dibatalkan\n\nWaspadai pembeli yang membayar lalu meminta pengembalian ke email berbeda, atau mengirim bukti palsu berupa screenshot. Selalu cek saldo langsung di akun PayPal Anda, bukan dari gambar yang dikirim orang lain.\n\n## Pilih penyedia jasa yang jelas\n\nGunakan jasa yang memberi ID transaksi, rate yang terlihat sebelum membayar, dan kontak admin yang bisa dihubungi. Simpan semua bukti transfer sampai pesanan selesai."
+  },
+  {
+    "slug": "biaya-dan-kurs-paypal-yang-perlu-diketahui",
+    "title": "Biaya dan Kurs PayPal yang Perlu Diketahui",
+    "description": "Penjelasan biaya transaksi, kurs konversi, dan biaya penarikan PayPal agar Anda tahu berapa yang benar-benar diterima.",
+    "topic": "Rate Top Up",
+    "body": "## Biaya menerima pembayaran\n\nPembayaran Barang & Jasa dari luar negeri dikenai biaya transaksi dari PayPal berupa persentase ditambah biaya tetap. Kiriman Teman & Keluarga dengan saldo umumnya tidak dikenai biaya untuk penerima, tetapi aturan pastinya mengikuti ketentuan PayPal yang berlaku.\n\n## Kurs konversi PayPal\n\nSaat mengubah USD ke mata uang lain di dalam PayPal, kurs yang dipakai sudah termasuk selisih konversi. Karena itu banyak pengguna memilih jasa convert dengan rate yang terlihat jelas sejak awal.\n\n## Biaya penarikan ke bank\n\nPenarikan saldo ke rekening lokal bisa memakan waktu beberapa hari kerja dan memakai kurs PayPal. Bandingkan total Rupiah yang Anda terima, bukan hanya angka kurs.\n\n## Tips menghitung\n\nSelalu hitung jumlah akhir dalam Rupiah. Di Done Cogel, kalkulator menunjukkan total sebelum Anda memesan, sehingga tidak ada biaya yang muncul belakangan."
+  },
+  {
+    "slug": "cara-menerima-pembayaran-paypal-dari-klien-luar-negeri",
+    "title": "Cara Menerima Pembayaran PayPal dari Klien Luar Negeri",
+    "description": "Tips bagi freelancer dan penjual digital untuk menerima pembayaran PayPal dengan aman, mengirim invoice, dan mencairkannya ke Rupiah.",
+    "topic": "Penjual Digital",
+    "body": "## Gunakan invoice PayPal\n\nFitur invoice membuat pembayaran tercatat rapi dengan rincian pekerjaan. Klien bisa membayar dengan kartu atau saldo, dan Anda mendapat notifikasi begitu tagihan lunas.\n\n## Lindungi diri dari sengketa\n\nSimpan bukti pekerjaan, percakapan, dan file yang sudah dikirim. Jika klien mengajukan sengketa, bukti inilah yang membantu Anda mempertahankan dana.\n\n## Perhatikan dana tertahan\n\nAkun baru atau transaksi besar kadang ditahan sementara oleh PayPal. Kirim bukti pengiriman atau pelacakan ke PayPal agar dana lebih cepat dilepas.\n\n## Cairkan ke Rupiah\n\nSetelah saldo masuk, Anda bisa menariknya ke bank atau memakai jasa convert. Di Done Cogel, saldo dikirim lewat Teman & Keluarga dan Rupiah ditransfer ke bank atau e-wallet Anda."
+  },
+  {
+    "slug": "cara-menjaga-akun-paypal-agar-tidak-dibatasi",
+    "title": "Cara Menjaga Akun PayPal Agar Tidak Dibatasi",
+    "description": "Penyebab umum akun PayPal dibatasi (limited) dan kebiasaan yang membantu akun tetap sehat.",
+    "topic": "Reputasi Akun",
+    "body": "## Mengapa akun dibatasi\n\nPayPal bisa membatasi akun jika melihat aktivitas yang tidak biasa, data yang tidak cocok, banyak sengketa, atau login dari lokasi yang berganti-ganti dalam waktu singkat.\n\n## Lengkapi dan samakan data\n\nPastikan nama, alamat, dan nomor ponsel sesuai identitas. Data yang konsisten memudahkan verifikasi jika PayPal memintanya.\n\n## Jaga pola transaksi\n\nHindari menerima banyak kiriman dari orang asing sekaligus atau memakai akun untuk hal yang dilarang dalam ketentuan PayPal. Mulailah dengan nominal wajar pada akun baru.\n\n## Jika terlanjur dibatasi\n\nMasuk ke Pusat Resolusi, baca alasan pembatasan, dan unggah dokumen yang diminta. Jangan membuat akun baru untuk menghindari pembatasan karena hal itu bisa memperburuk keadaan."
   }
 ]
