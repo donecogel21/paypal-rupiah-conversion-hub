@@ -1,4 +1,5 @@
 import { usePreferences } from '@/components/preferences';
+import { useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight, ArrowUpRight, Search, Send, ShieldCheck, Zap } from 'lucide-react';
 import { ArticleCard } from '@/components/content-page';
@@ -10,7 +11,7 @@ import { Calculator } from '@/components/calculator';
 import { TopupFlow } from '@/components/topup-flow';
 import { TELEGRAM_URL, rupiah } from '@/lib/paypal';
 import { useRates } from '@/lib/rates';
-import { Ticker, useReveal } from '@/components/motion';
+import { PayPalMotion, Ticker, useReveal } from '@/components/motion';
 
 const HOME_TICKER = ['Rate Rp 18.500 / USD', 'Proses 5–15 menit', 'BCA', 'Mandiri', 'BNI', 'BRI', 'DANA', 'OVO', 'GoPay', 'ShopeePay', 'Pesanan bisa dilacak', 'Tanpa kata sandi PayPal'];
 import content from '@/data/source-content.json';
@@ -79,19 +80,21 @@ const ABOUT_SERVICE = [
 ];
 
 function Home() {
-  const { tr } = usePreferences();
+  const { tr, language } = usePreferences();
+  const [motionPaused, setMotionPaused] = useState(false);
   const rates = useRates();
   useReveal();
 
   return (
     <>
-      <section className="hero">
+      <section className={`hero tp-home-hero${motionPaused ? ' tp-motion-paused' : ''}`}>
         <div className="hero-motion" aria-hidden="true">
           <span className="hero-beam" />
           {['$', 'Rp', '$', 'Rp', '$', 'Rp', '$'].map((c, i) => <span key={i} className={`hero-coin hero-coin-${i}`}>{c}</span>)}
         </div>
         <div className="site-width hero-grid">
           <div className="hero-copy cv-rise">
+            <PayPalMotion paused={motionPaused} onToggle={() => setMotionPaused((value) => !value)} english={language === 'en'} />
             <span className="hero-badge"><ShieldCheck size={14} />{tr("JASA TOP UP SALDO PAYPAL TERPERCAYA")}</span>
             <h1>{tr("Top up saldo PayPal.")} <em>{tr("Cepat. Mudah.")} {tr("Terpercaya.")}</em></h1>
             <p>{tr("Isi saldo PayPal Anda dengan rate Rp 18.500 per USD. Bayar pakai transfer bank atau e-wallet lokal, saldo dikirim langsung ke email PayPal Anda.")}</p>

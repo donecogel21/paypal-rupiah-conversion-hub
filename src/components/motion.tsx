@@ -1,5 +1,34 @@
 import { useEffect, type ReactNode } from 'react';
-import { BadgeDollarSign, Sparkles, Zap } from 'lucide-react';
+import { BadgeDollarSign, Pause, Play, Sparkles, Zap } from 'lucide-react';
+import paypalLogo from '@/assets/paypal-logo.asset.json';
+
+/** Decorative service illustration, not the site's own brand or a payment control. */
+export function PayPalMotion({ paused, onToggle, english }: { paused: boolean; onToggle: () => void; english: boolean }) {
+  const label = english ? (paused ? 'Resume animation' : 'Pause animation') : (paused ? 'Lanjutkan animasi' : 'Jeda animasi');
+  return (
+    <div className="tp-paypal-scene">
+      <div className="tp-paypal-art" aria-hidden="true" data-testid="paypal-animation">
+        <span className="tp-paypal-orbit tp-paypal-orbit-outer" />
+        <span className="tp-paypal-orbit tp-paypal-orbit-inner" />
+        <span className="tp-paypal-trail tp-paypal-trail-left" />
+        <span className="tp-paypal-trail tp-paypal-trail-right" />
+        <span className="tp-paypal-currency tp-paypal-rupiah">Rp</span>
+        <span className="tp-paypal-currency tp-paypal-dollar">$</span>
+        <span className="tp-paypal-logo">
+          <img src={paypalLogo.url} alt="" width={259} height={259} fetchPriority="high" />
+        </span>
+        <span className="tp-paypal-spark tp-paypal-spark-one" />
+        <span className="tp-paypal-spark tp-paypal-spark-two" />
+      </div>
+      <div className="tp-paypal-caption">
+        <span>PayPal <span aria-hidden="true">·</span> USD & Rupiah</span>
+        <button type="button" className="tp-motion-toggle" aria-label={label} aria-pressed={paused} onClick={onToggle}>
+          {paused ? <Play size={12} /> : <Pause size={12} />}{label}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 /** Adds `is-visible` to every `.reveal` element when it scrolls into view. Skipped for reduced motion. */
 export function useReveal() {
