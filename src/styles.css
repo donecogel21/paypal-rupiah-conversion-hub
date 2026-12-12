@@ -663,6 +663,50 @@ details p { padding-bottom: 20px; color: var(--muted-foreground); }
 @keyframes tp-paypal-currency { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes tp-paypal-transfer { 0% { transform: translateX(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateX(75px); opacity: 0; } }
 @keyframes tp-paypal-breathe { 0%, 100% { opacity: .5; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+.tp-paypal-mini { position: absolute; display: flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--hero-line); border-radius: 12px; background: var(--hero-bg); color: var(--hero-foreground); font-size: 10px; box-shadow: 0 8px 20px color-mix(in oklch, var(--paypal-glow) 12%, transparent); z-index: 3; animation: tp-paypal-currency 5s ease-in-out infinite; }
+.tp-paypal-mini svg { color: var(--gold); }
+.tp-paypal-mini-bank { left: 0; top: 0; transform: rotate(-6deg); }
+.tp-paypal-mini-shop { right: 0; bottom: 0; animation-delay: -2.5s; }
+
+/* Shared tutorial illustrations: instructions never rotate or disappear on a timer. */
+.tp-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.tp-guide-card { min-width: 0; border: 1px solid var(--border); border-radius: 24px; background: var(--card); overflow: hidden; }
+.tp-guide-art { height: 214px; position: relative; isolation: isolate; display: grid; place-items: center; background: radial-gradient(ellipse at center, color-mix(in oklch, var(--gold) 16%, var(--card)), var(--card)); }
+.tp-guide-halo { position: absolute; width: 185px; height: 185px; border: 1px dashed color-mix(in oklch, var(--gold) 45%, transparent); border-radius: 50%; animation: tp-paypal-orbit 35s linear infinite; }
+.tp-guide-phone { width: 100px; height: 156px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px; border: 3px solid var(--foreground); border-radius: 22px; background: var(--paypal-logo-surface); box-shadow: 10px 14px 0 color-mix(in oklch, var(--gold) 16%, transparent); transform: rotate(-7deg); animation: tp-paypal-float 6s ease-in-out infinite; z-index: 2; }
+.tp-guide-speaker { width: 25px; height: 4px; border-radius: 9px; background: var(--ink); }
+.tp-guide-phone img { width: 48px; height: 48px; object-fit: contain; }
+.tp-guide-phone-line { width: 54px; height: 5px; border-radius: 5px; background: color-mix(in oklch, var(--ink) 12%, var(--paypal-logo-surface)); }
+.tp-guide-phone-line-short { width: 35px; }
+.tp-guide-check { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: var(--ink); }
+.tp-guide-side { position: absolute; top: 80px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; border: 1px solid var(--border); background: var(--card); color: var(--primary); box-shadow: 0 8px 18px color-mix(in oklch, var(--foreground) 6%, transparent); animation: tp-paypal-currency 4s ease-in-out infinite; z-index: 2; }
+.tp-guide-side-left { left: calc(50% - 135px); }
+.tp-guide-side-right { right: calc(50% - 135px); animation-delay: -2s; }
+.tp-guide-dot { position: absolute; top: 105px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: tp-guide-transfer 3s ease-in-out infinite; }
+.tp-guide-dot-one { left: calc(50% - 85px); }
+.tp-guide-dot-two { left: calc(50% + 54px); animation-delay: -1.5s; }
+.tp-guide-convert .tp-guide-dot { animation-direction: reverse; }
+.tp-guide-convert .tp-guide-art { background: radial-gradient(ellipse at center, color-mix(in oklch, var(--paypal-glow) 14%, var(--card)), var(--card)); }
+.tp-guide-bayar .tp-guide-phone { animation-delay: -3s; }
+.tp-guide-direction { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 12px; border-block: 1px solid var(--border); color: var(--muted-foreground); font-size: 12px; font-weight: 700; }
+.tp-guide-direction svg { color: var(--primary); flex-shrink: 0; }
+.tp-guide-body { padding: 24px; }
+.tp-guide-body h3 { font-size: 25px; font-weight: 800; margin-bottom: 8px; }
+.tp-guide-body > p { color: var(--muted-foreground); font-size: 14px; line-height: 1.7; min-height: 48px; }
+.tp-guide-body details { border-top: 1px solid var(--border); margin-top: 18px; margin-bottom: 18px; }
+.tp-guide-body summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 16px 0; font-size: 14px; font-weight: 700; }
+.tp-guide-body summary::marker { content: ''; }
+.tp-guide-body details[open] summary svg { transform: rotate(90deg); }
+.tp-guide-body ol { list-style: none; display: grid; gap: 16px; padding: 0 0 8px; }
+.tp-guide-body li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; }
+.tp-guide-number { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--secondary); color: var(--foreground); font-weight: 800; font-size: 12px; }
+.tp-guide-body li p { font-size: 13px; line-height: 1.7; color: var(--muted-foreground); }
+.tp-guide-body > .text-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+.tp-guide-body summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+.tp-guides > .subtle-note { margin-top: 22px; }
+@keyframes tp-guide-transfer { 0% { transform: translateX(0); opacity: 0; } 25%, 75% { opacity: 1; } 100% { transform: translateX(32px); opacity: 0; } }
+@media (max-width: 900px) { .tp-guide-grid { grid-template-columns: minmax(0, 1fr); } .tp-guide-body > p { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .tp-guide-art *, .tp-paypal-mini { animation: none; } .tp-guide-toggle { display: none; } }
 @media (max-width: 600px) {
   .tp-home-hero { padding-top: 24px; }
   .tp-paypal-scene { margin: 0 auto 22px; }

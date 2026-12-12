@@ -12,6 +12,7 @@ import { TopupFlow } from '@/components/topup-flow';
 import { TELEGRAM_URL, rupiah } from '@/lib/paypal';
 import { useRates } from '@/lib/rates';
 import { PayPalMotion, Ticker, useReveal } from '@/components/motion';
+import { ServiceTutorials } from '@/components/service-tutorials';
 
 const HOME_TICKER = ['Rate Rp 18.500 / USD', 'Proses 5–15 menit', 'BCA', 'Mandiri', 'BNI', 'BRI', 'DANA', 'OVO', 'GoPay', 'ShopeePay', 'Pesanan bisa dilacak', 'Tanpa kata sandi PayPal'];
 import content from '@/data/source-content.json';
@@ -122,6 +123,8 @@ function Home() {
       </section>
 
       <div className="reveal"><BenefitsSection /></div>
+
+      <ServiceTutorials compact />
 
       <section className="section site-width" aria-labelledby="services-title">
         <div className="section-heading">

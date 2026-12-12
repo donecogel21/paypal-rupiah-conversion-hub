@@ -46,4 +46,5 @@ use the editor.
 - Public sign-up and header/footer login links are removed per owner request; /auth stays as an unlinked login page for admins only.
 - Page motion (Ticker, FloatingCoins, useReveal) lives in src/components/motion.tsx; motion classes (cv-*, tp-*, reveal) live in src/styles.css and must be disabled under prefers-reduced-motion.
 - PayPal imagery is a decorative service illustration, not the site's brand; preserve the Done Cogel favicon and keep home animation controls scoped to the home hero.
+- Keep the three service tutorials in the shared ServiceTutorials component so home and /tutorial stay consistent; animate only decorative artwork, with local pause and reduced-motion support.
 - Google sign-in calls lovable.auth.signInWithOAuth from src/integrations/lovable, never supabase.auth.signInWithOAuth, which fails with "missing OAuth secret" on Lovable Cloud.

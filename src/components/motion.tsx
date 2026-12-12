@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { BadgeDollarSign, Pause, Play, Sparkles, Zap } from 'lucide-react';
+import { BadgeDollarSign, Landmark, Pause, Play, ShoppingBag, Sparkles, Zap } from 'lucide-react';
 import paypalLogo from '@/assets/paypal-logo.asset.json';
 
 /** Decorative service illustration, not the site's own brand or a payment control. */
@@ -19,6 +19,8 @@ export function PayPalMotion({ paused, onToggle, english }: { paused: boolean; o
         </span>
         <span className="tp-paypal-spark tp-paypal-spark-one" />
         <span className="tp-paypal-spark tp-paypal-spark-two" />
+        <span className="tp-paypal-mini tp-paypal-mini-bank"><Landmark size={17} /><span>Bank & e-wallet</span></span>
+        <span className="tp-paypal-mini tp-paypal-mini-shop"><ShoppingBag size={17} /><span>{english ? 'Online shopping' : 'Belanja online'}</span></span>
       </div>
       <div className="tp-paypal-caption">
         <span>PayPal <span aria-hidden="true">·</span> USD & Rupiah</span>

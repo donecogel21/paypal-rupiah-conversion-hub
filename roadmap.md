@@ -1,4 +1,5 @@
 # Website refresh
+- [x] Permintaan 12 Des: ilustrasi bergerak tambahan di beranda dan tutorial Top Up, Convert, Jasa Bayar; desktop, ponsel, tombol jeda, tautan layanan, dan pengurangan gerakan sudah dicek.
 - [x] Recreate and tidy the uploaded website, retaining content and calculator.
 - [x] Add PayPal account creation explanation and inquiry.
 - [x] Replace Facebook testimonials with Telegram.
