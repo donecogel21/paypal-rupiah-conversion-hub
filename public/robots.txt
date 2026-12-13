@@ -34,4 +34,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://paypal-rupiah-conversion-hub.vercel.app/sitemap.xml
+Sitemap: https://jasatoppay.my.id/sitemap.xml
