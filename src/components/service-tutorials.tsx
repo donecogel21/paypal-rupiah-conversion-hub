@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowRight, ArrowDownUp, Check, Landmark, Pause, Play, ShoppingBag, Wallet } from 'lucide-react';
 import { usePreferences } from '@/components/preferences';
-<img src="/paypal-logo.svg" alt="" width={259} height={259} loading="lazy" />
 
 const GUIDES = [
   {
@@ -67,7 +66,7 @@ export function ServiceTutorials({ compact = false }: { compact?: boolean }) {
               <span className="tp-guide-side tp-guide-side-left"><Landmark size={25} /></span>
               <div className="tp-guide-phone">
                 <span className="tp-guide-speaker" />
-                <img src={paypalLogo.url} alt="" width={259} height={259} loading="lazy" />
+                <img src="/paypal-logo.svg" alt="" width={259} height={259} loading="lazy" />
                 <span className="tp-guide-phone-line" /><span className="tp-guide-phone-line tp-guide-phone-line-short" />
                 <span className="tp-guide-check"><Check size={15} /></span>
               </div>
