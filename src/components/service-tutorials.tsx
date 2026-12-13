@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowRight, ArrowDownUp, Check, Landmark, Pause, Play, ShoppingBag, Wallet } from 'lucide-react';
 import { usePreferences } from '@/components/preferences';
-import paypalLogo from '@/assets/paypal-logo.asset.json';
+<img src="/paypal-logo.svg" alt="" width={259} height={259} loading="lazy" />
 
 const GUIDES = [
   {
