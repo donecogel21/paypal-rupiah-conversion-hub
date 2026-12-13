@@ -1,6 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
 import { BadgeDollarSign, Landmark, Pause, Play, ShoppingBag, Sparkles, Zap } from 'lucide-react';
-import paypalLogo from '@/assets/paypal-logo.asset.json';
 
 /** Decorative service illustration, not the site's own brand or a payment control. */
 export function PayPalMotion({ paused, onToggle, english }: { paused: boolean; onToggle: () => void; english: boolean }) {
@@ -15,7 +14,13 @@ export function PayPalMotion({ paused, onToggle, english }: { paused: boolean; o
         <span className="tp-paypal-currency tp-paypal-rupiah">Rp</span>
         <span className="tp-paypal-currency tp-paypal-dollar">$</span>
         <span className="tp-paypal-logo">
-          <img src={paypalLogo.url} alt="" width={259} height={259} fetchPriority="high" />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width={68} height={68} fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="50" height="50" rx="15" fill="#0A4DA2" stroke="#38BDF8" strokeWidth="2" />
+            <path d="M19 16 H45 M40.5 12.5 L45 16 L40.5 19.5" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="32" cy="32" r="9.5" fill="#1668C4" stroke="#FFFFFF" strokeWidth="2" />
+            <text x="32" y="36.3" textAnchor="middle" fill="#FFFFFF" fontFamily="system-ui, -apple-system, sans-serif" fontSize="12.5" fontWeight="800">$</text>
+            <path d="M45 48 H19 M23.5 44.5 L19 48 L23.5 51.5" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </span>
         <span className="tp-paypal-spark tp-paypal-spark-one" />
         <span className="tp-paypal-spark tp-paypal-spark-two" />
