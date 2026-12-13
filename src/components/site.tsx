@@ -124,6 +124,7 @@ export function SiteFooter() {
         <div>
           <h4>{tr('Layanan')}</h4>
           <Link to="/" hash="kalkulator">{tr('Top Up Saldo PayPal')}</Link>
+          <Link to="/convert">{tr('Convert PayPal ke Rupiah')}</Link>
           <Link to="/jasa-bayar">{tr('Jasa Bayar Belanja')}</Link>
           <Link to="/lacak">{tr('Lacak Pesanan')}</Link>
           <Link to="/ulasan">{tr('Ulasan Pelanggan')}</Link>
@@ -173,4 +174,4 @@ export function PageHeading({ eyebrow, title, description }: { eyebrow: string; 
       <p>{tr(description)}</p>
     </div>
   );
-}
+      }
