@@ -8,7 +8,7 @@ import { useAuth } from '@/components/auth-provider';
 import { usePreferences } from '@/components/preferences';
 import { StatusBadge } from '@/components/order-progress';
 import { formatDate, myOrdersQuery, myProfileQuery } from '@/lib/orders';
-import { rupiah } from '@/lib/paypal';
+import { CONVERT_SERVICE, rupiah } from '@/lib/paypal';
 
 export const Route = createFileRoute('/_authenticated/akun')({
   head: () => ({
@@ -78,20 +78,33 @@ function AccountPage() {
           {orders.isError && <p className="form-error" role="alert">{tr('Pesanan tidak dapat dimuat. Muat ulang halaman.')}</p>}
           {orders.data?.length === 0 && <p className="muted">{tr('Belum ada pesanan. Pesanan yang dibuat saat Anda masuk akan muncul di sini.')}</p>}
           <ul className="order-list">
-            {orders.data?.map((o) => (
-              <li key={o.id}>
-                <div className="order-row">
-                  <Link to="/lacak" search={{ id: o.id }} className="order-id">{o.id}</Link>
-                  <StatusBadge status={o.status} />
-                </div>
-                <div className="order-meta">
-                  <span>${Number(o.amount_usd)} USD · {rupiah(Number(o.total_idr))}</span>
-                  <span>{o.payment_method} → {o.paypal_email}</span>
-                  <span>{formatDate(o.created_at)}</span>
-                </div>
-                {o.admin_note && <p className="order-note">{tr('Catatan admin')}: {o.admin_note}</p>}
-              </li>
-            ))}
+            {orders.data?.map((o) => {
+              const isConvert = o.service === CONVERT_SERVICE;
+              return (
+                <li key={o.id}>
+                  <div className="order-row">
+                    <div>
+                      <span className="article-topic">{tr(o.service || 'Top Up Saldo PayPal')}</span>
+                      <div><Link to="/lacak" search={{ id: o.id }} className="order-id">{o.id}</Link></div>
+                    </div>
+                    <StatusBadge status={o.status} />
+                  </div>
+                  <div className="order-meta">
+                    <span>
+                      ${Number(o.amount_usd)} USD ·{' '}
+                      {Number(o.total_idr) > 0 ? rupiah(Number(o.total_idr)) : tr('Dikonfirmasi admin')}
+                    </span>
+                    <span>
+                      {isConvert
+                        ? `${o.paypal_email} → ${o.payment_method}${o.payout_account ? ` ${o.payout_account}` : ''}`
+                        : `${o.payment_method} → ${o.paypal_email}`}
+                    </span>
+                    <span>{formatDate(o.created_at)}</span>
+                  </div>
+                  {o.admin_note && <p className="order-note">{tr('Catatan admin')}: {o.admin_note}</p>}
+                </li>
+              );
+            })}
           </ul>
         </section>
 
@@ -114,4 +127,4 @@ function AccountPage() {
       </div>
     </main>
   );
-}
+          }
