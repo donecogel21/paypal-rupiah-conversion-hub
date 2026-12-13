@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Check, Pause, Play, ShieldCheck, Smartphone, Wallet } from 'lucide-react';
 import { usePreferences } from '@/components/preferences';
-import { rupiah, topupTotal } from '@/lib/paypal';
+import { rupiah } from '@/lib/paypal';
+import { useRates } from '@/lib/rates';
 
 const STEPS = [
   { t: 'Masukkan nominal top up', d: 'Hitung total pembayaran di kalkulator dengan rate Rp 18.500 per USD.', icon: Smartphone },
@@ -15,6 +16,7 @@ const EXAMPLE_USD = 10;
 // It starts by itself unless the visitor prefers reduced motion, and the button stops it.
 export function TopupFlow() {
   const { tr } = usePreferences();
+  const rates = useRates();
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
 
@@ -46,7 +48,7 @@ export function TopupFlow() {
         <div className={`flow-stage flow-at-${step}${playing ? ' flow-playing' : ''}`} aria-hidden="true">
           <div className="flow-node flow-node-pay">
             <span className="flow-node-label">{tr('Anda bayar')}</span>
-            <strong>{rupiah(topupTotal(EXAMPLE_USD))}</strong>
+            <strong>{rupiah(EXAMPLE_USD * rates.topup_rate)}</strong>
             <span className="flow-chips"><i>DANA</i><i>BCA</i><i>GoPay</i></span>
           </div>
           <div className="flow-track"><span /><span /><span /></div>
