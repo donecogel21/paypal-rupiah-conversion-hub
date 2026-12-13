@@ -13,9 +13,9 @@ import { TELEGRAM_URL, rupiah } from '@/lib/paypal';
 import { useRates } from '@/lib/rates';
 import { PayPalMotion, Ticker, useReveal } from '@/components/motion';
 import { ServiceTutorials } from '@/components/service-tutorials';
+import content from '@/data/source-content.json';
 
 const HOME_TICKER = ['Rate Rp 18.500 / USD', 'Proses 5–15 menit', 'BCA', 'Mandiri', 'BNI', 'BRI', 'DANA', 'OVO', 'GoPay', 'ShopeePay', 'Pesanan bisa dilacak', 'Tanpa kata sandi PayPal'];
-import content from '@/data/source-content.json';
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -29,7 +29,7 @@ export const Route = createFileRoute('/')({
       {
         name: 'keywords',
         content:
-          'jasa top up saldo paypal, top up paypal, isi saldo paypal, beli saldo paypal, jasa bayar, jasa bayar belanja, jasa convert paypal, convert paypal ke rupiah, top up paypal via dana, top up paypal via bca, jasatoppay, done cogel',
+          'jasa top up saldo paypal, top up paypal, isi saldo paypal, beli saldo paypal, jasa bayar, jasa bayar belanja, jasa convert paypal, convert paypal ke rupiah, top up paypal via dana, top up paypal via bca, dc convert',
       },
       { property: 'og:title', content: 'Jasa Top Up Saldo PayPal, Convert & Jasa Bayar — DC CONVERT' },
       {
@@ -71,7 +71,7 @@ export const Route = createFileRoute('/')({
 });
 
 const ABOUT_SERVICE = [
-  { q: "Apa itu jasa PayPal ini?", a: "JasaTopPay (Done Cogel) adalah perantara untuk pengguna PayPal di Indonesia. Anda membayar atau menerima Rupiah lewat bank dan e-wallet lokal, sedangkan saldo PayPal dalam USD kami kirim atau kami terima sesuai pesanan Anda." },
+  { q: "Apa itu jasa PayPal ini?", a: "DC CONVERT adalah perantara untuk pengguna PayPal di Indonesia. Anda membayar atau menerima Rupiah lewat bank dan e-wallet lokal, sedangkan saldo PayPal dalam USD kami kirim atau kami terima sesuai pesanan Anda." },
   { q: "Untuk siapa layanan ini?", a: "Untuk Anda yang perlu saldo PayPal tetapi tidak punya kartu kredit, freelancer dan penjual yang dibayar klien luar negeri lewat PayPal, serta pembeli yang ingin berbelanja di website luar negeri." },
   { q: "Apa saja yang bisa dibantu?", a: "Top up mengisi saldo PayPal Anda. Convert mengubah saldo PayPal menjadi Rupiah di rekening atau e-wallet. Jasa Bayar Belanja berarti admin membayarkan belanja Anda di website luar negeri." },
   { q: "Bagaimana transaksinya berjalan?", a: "Anda menghitung total di kalkulator, membuat pesanan, lalu mengonfirmasi ke admin lewat WhatsApp. Setiap pesanan mendapat ID transaksi sehingga statusnya bisa dipantau di halaman Lacak Pesanan." },
@@ -85,6 +85,11 @@ function Home() {
   const rates = useRates();
   useReveal();
 
+  const tickerItems = [
+    `${tr('Rate')} ${rupiah(rates.topup_rate)} / USD`,
+    ...HOME_TICKER.slice(1).map((t) => tr(t)),
+  ];
+
   return (
     <>
       <section className={`hero tp-home-hero${motionPaused ? ' tp-motion-paused' : ''}`}>
@@ -97,7 +102,11 @@ function Home() {
             <PayPalMotion paused={motionPaused} onToggle={() => setMotionPaused((value) => !value)} english={language === 'en'} />
             <span className="hero-badge"><ShieldCheck size={14} />{tr("JASA TOP UP SALDO PAYPAL TERPERCAYA")}</span>
             <h1>{tr("Top up saldo PayPal.")} <em>{tr("Cepat. Mudah.")} {tr("Terpercaya.")}</em></h1>
-            <p>{tr("Isi saldo PayPal Anda dengan rate Rp 18.500 per USD. Bayar pakai transfer bank atau e-wallet lokal, saldo dikirim langsung ke email PayPal Anda.")}</p>
+            <p>
+              {tr("Isi saldo PayPal Anda dengan rate")}{" "}
+              {rupiah(rates.topup_rate)} {tr("per USD.")}{" "}
+              {tr("Bayar pakai transfer bank atau e-wallet lokal, saldo dikirim langsung ke email PayPal Anda.")}
+            </p>
             <dl className="hero-stats">
               <div><dt>{tr("Rate top up")}</dt><dd>{rupiah(rates.topup_rate)}<small>/ USD</small></dd></div>
               <div><dt>{tr("Proses")}</dt><dd>5–15<small>{tr("menit")}</small></dd></div>
@@ -118,7 +127,7 @@ function Home() {
             {['BCA', 'Mandiri', 'BNI', 'BRI', 'DANA', 'OVO', 'GoPay', 'ShopeePay'].map((m) => <li key={m}>{m}</li>)}
           </ul>
         </div>
-        <div className="site-width"><Ticker items={HOME_TICKER.map((t) => tr(t))} label={tr('Ringkasan layanan top up')} /></div>
+        <div className="site-width"><Ticker items={tickerItems} label={tr('Ringkasan layanan top up')} /></div>
       </section>
 
       <div className="reveal"><BenefitsSection /></div>
@@ -211,4 +220,4 @@ function Home() {
       </section>
     </>
   );
-}
+      }
