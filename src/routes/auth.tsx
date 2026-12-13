@@ -11,9 +11,9 @@ import { checkHuman, makeChallenge, type Challenge } from '@/lib/human-check';
 export const Route = createFileRoute('/auth')({
   head: () => ({
     meta: [
-      { title: 'Masuk Admin — Done Cogel' },
-      { name: 'description', content: 'Masuk ke akun Done Cogel untuk melihat riwayat dan status pesanan top up dan convert PayPal Anda.' },
-      { property: 'og:title', content: 'Masuk Admin — Done Cogel' },
+      { title: 'Masuk Admin — DC CONVERT' },
+      { name: 'description', content: 'Masuk ke akun DC CONVERT untuk melihat riwayat dan status pesanan top up dan convert PayPal Anda.' },
+      { property: 'og:title', content: 'Masuk Admin — DC CONVERT' },
       { property: 'og:description', content: 'Masuk untuk melihat riwayat dan status pesanan top up saldo PayPal Anda.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary' },
@@ -128,7 +128,7 @@ function AuthPage() {
       <div className="auth-split">
       <aside className="auth-aside">
         <div className="auth-aside-art" aria-hidden="true"><span>$</span><span>Rp</span><span>$</span></div>
-        <span className="hero-badge"><ShieldCheck size={14} />{tr('AKUN DONE COGEL')}</span>
+        <span className="hero-badge"><ShieldCheck size={14} />{tr('AKUN DC CONVERT')}</span>
         <h2>{tr('Satu akun untuk semua pesanan PayPal Anda.')}</h2>
         <ul className="auth-benefits">
           {SIGNUP_BENEFITS.map((b) => <li key={b}><Check size={15} aria-hidden="true" />{tr(b)}</li>)}

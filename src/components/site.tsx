@@ -25,8 +25,8 @@ const NAV = [
 export function Brand({ onClick }: { onClick?: () => void }) {
   return (
     <Link to="/" className="brand" {...(onClick ? { onClick } : {})}>
-      <span className="brand-mark" aria-hidden="true">$</span>
-      <span>done<span className="brand-accent">cogel</span><small>TOP UP SALDO PAYPAL</small></span>
+      <span className="brand-mark" aria-hidden="true">DC</span>
+      <span className="brand-copy">dc<span className="brand-accent">convert</span><small>PAYPAL EXCHANGE STUDIO</small></span>
     </Link>
   );
 }
@@ -57,7 +57,7 @@ export function SiteHeader() {
           {NAV.map((n) => <Link key={n.to} to={n.to} onClick={close}>{tr(n.label)}</Link>)}
           <Link to="/berita" onClick={close}>{tr('Warta PayPal')}</Link>
           <Link to="/tentang" onClick={close}>{tr('Tentang Kami')}</Link>
-          <a href={whatsappUrl('Halo Admin Done Cogel, saya ingin top up saldo PayPal.')} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} /> {tr('Hubungi Admin')}</a>
+          <a href={whatsappUrl('Halo Admin DC CONVERT, saya ingin top up saldo PayPal.')} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} /> {tr('Hubungi Admin')}</a>
         </nav>
       )}
     </header>
@@ -94,7 +94,7 @@ export function TelegramSection() {
         <div>
           <span className="eyebrow">{tr('BUKTI TRANSAKSI, BUKAN SEKADAR JANJI')}</span>
           <h2>{tr('Kenali kami dari')} {tr('cerita pelanggan.')}</h2>
-          <p>{tr('Lihat testimoni dan dokumentasi transaksi Done Cogel')} {tr('langsung di Telegram kami.')}</p>
+          <p>{tr('Lihat testimoni dan dokumentasi transaksi DC CONVERT')} {tr('langsung di Telegram kami.')}</p>
         </div>
         <div className="telegram-actions">
           <Button asChild variant="telegram" size="lg">
@@ -117,8 +117,8 @@ export function SiteFooter() {
           <Brand />
           <p>{tr('Jasa top up saldo PayPal')} {tr('cepat, mudah, dan terpercaya.')}</p>
           <div className="footer-social">
-            <a aria-label="Telegram Done Cogel" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer"><Send size={18} /></a>
-            <a aria-label="WhatsApp Done Cogel" href={whatsappUrl('Halo Admin Done Cogel')} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} /></a>
+            <a aria-label="Telegram DC CONVERT" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer"><Send size={18} /></a>
+            <a aria-label="WhatsApp DC CONVERT" href={whatsappUrl('Halo Admin DC CONVERT')} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} /></a>
           </div>
         </div>
         <div>
@@ -146,7 +146,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="site-width footer-bottom">
-        <span>© {new Date().getFullYear()} {tr('Done Cogel. Hak cipta dilindungi.')}</span>
+        <span>© {new Date().getFullYear()} {tr('DC CONVERT. Hak cipta dilindungi.')}</span>
         <span>{tr('Layanan independen. Tidak berafiliasi dengan PayPal.')}</span>
       </div>
     </footer>
@@ -157,7 +157,7 @@ export function ContactLink({ service, label = 'Konsultasi via WhatsApp' }: { se
   const { tr } = usePreferences();
   return (
     <Button asChild size="lg">
-      <a href={whatsappUrl(tr('Halo Admin Done Cogel, saya ingin konsultasi tentang') + ` ${tr(service)}.`)} target="_blank" rel="noopener noreferrer">
+      <a href={whatsappUrl(tr('Halo Admin DC CONVERT, saya ingin konsultasi tentang') + ` ${tr(service)}.`)} target="_blank" rel="noopener noreferrer">
         <MessageCircle />{tr(label)}<ArrowRight />
       </a>
     </Button>

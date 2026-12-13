@@ -17,6 +17,7 @@ import { Analytics } from "../components/analytics";
 import { PreferencesProvider } from "../components/preferences";
 import { AuthProvider } from "../components/auth-provider";
 import { FloatingTestimonials } from "../components/floating-testimonials";
+import { SITE_URL } from "../lib/metadata";
 
 function NotFoundComponent() {
   return (
@@ -84,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "JasaTopPay — Jasa Top Up Saldo PayPal, Convert & Jasa Bayar",
+        title: "DC CONVERT — Jasa Top Up Saldo PayPal, Convert & Jasa Bayar",
       },
       {
         name: "description",
@@ -117,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap",
       },
     ],
   }),

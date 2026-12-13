@@ -1,4 +1,7 @@
 # Website refresh
+- [ ] Permintaan 13 Des: ganti nama seluruh website menjadi DC CONVERT dan total identitas visualnya agar berbeda dari website lama.
+- [ ] Permintaan 13 Des: per mewah kalkulator Top Up dan Convert tanpa mengubah perhitungan/pesanan.
+- [ ] Permintaan 13 Des: perbaiki SEO teknis ke domain aktif, tetap hanya 10 halaman yang diindeks; verifikasi tampilan dan pesanan.
 - [x] Permintaan 12 Des: ilustrasi bergerak tambahan di beranda dan tutorial Top Up, Convert, Jasa Bayar; desktop, ponsel, tombol jeda, tautan layanan, dan pengurangan gerakan sudah dicek.
 - [x] Recreate and tidy the uploaded website, retaining content and calculator.
 - [x] Add PayPal account creation explanation and inquiry.

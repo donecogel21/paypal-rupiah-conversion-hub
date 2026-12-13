@@ -20,7 +20,7 @@ import content from '@/data/source-content.json';
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: 'Jasa Top Up Saldo PayPal, Convert & Jasa Bayar — JasaTopPay' },
+      { title: 'Jasa Top Up Saldo PayPal, Convert & Jasa Bayar — DC CONVERT' },
       {
         name: 'description',
         content:
@@ -31,14 +31,14 @@ export const Route = createFileRoute('/')({
         content:
           'jasa top up saldo paypal, top up paypal, isi saldo paypal, beli saldo paypal, jasa bayar, jasa bayar belanja, jasa convert paypal, convert paypal ke rupiah, top up paypal via dana, top up paypal via bca, jasatoppay, done cogel',
       },
-      { property: 'og:title', content: 'Jasa Top Up Saldo PayPal, Convert & Jasa Bayar — JasaTopPay' },
+      { property: 'og:title', content: 'Jasa Top Up Saldo PayPal, Convert & Jasa Bayar — DC CONVERT' },
       {
         property: 'og:description',
         content:
           'Top up saldo PayPal rate Rp 18.500/USD, convert PayPal ke Rupiah, dan jasa bayar belanja website luar negeri lewat bank lokal & e-wallet.',
       },
       { property: 'og:type', content: 'website' },
-      { property: 'og:url', content: 'https://jasatoppay.com' },
+      { property: 'og:url', content: SITE_URL },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/` }],
@@ -48,8 +48,7 @@ export const Route = createFileRoute('/')({
         children: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'WebSite',
-          name: 'JasaTopPay',
-          alternateName: ['Done Cogel', 'TransferCepat'],
+          name: 'DC CONVERT',
           url: `${SITE_URL}/`,
           inLanguage: 'id',
         }),

@@ -15,11 +15,11 @@ export const Route = createFileRoute('/blog/$slug')({
   },
   head: ({ loaderData, params }) => {
     const article = loaderData?.article;
-    if (!article) return { meta: [{ title: 'Artikel tidak ditemukan — Done Cogel' }, { name: 'robots', content: 'noindex' }] };
+    if (!article) return { meta: [{ title: 'Artikel tidak ditemukan — DC CONVERT' }, { name: 'robots', content: 'noindex' }] };
     const url = `${SITE_URL}/blog/${params.slug}`;
     return {
       meta: [
-        { title: `${article.title} — Done Cogel` },
+        { title: `${article.title} — DC CONVERT` },
         { name: 'description', content: article.description },
         { property: 'og:title', content: article.title },
         { property: 'og:description', content: article.description },
@@ -35,7 +35,7 @@ export const Route = createFileRoute('/blog/$slug')({
           children: JSON.stringify({
             '@context': 'https://schema.org', '@type': 'Article', headline: article.title, description: article.description,
             inLanguage: 'id', mainEntityOfPage: url, articleSection: article.topic,
-            author: { '@type': 'Organization', name: 'Done Cogel' }, publisher: { '@type': 'Organization', name: 'TransferCepat' },
+            author: { '@type': 'Organization', name: 'DC CONVERT' }, publisher: { '@type': 'Organization', name: 'DC CONVERT' },
           }),
         },
         {
@@ -82,7 +82,7 @@ function ArticlePage() {
         </nav>
         <h1>{tr(article.title)}</h1>
         <p className="article-lead">{tr(article.description)}</p>
-        <p className="article-meta"><Clock size={13} />{readingMinutes(article.body)} {tr('menit baca')} · Done Cogel</p>
+        <p className="article-meta"><Clock size={13} />{readingMinutes(article.body)} {tr('menit baca')} · DC CONVERT</p>
         <div className="article-body">
           {body.split(/\n\n+/).map((p, i) => <p key={i}>{p}</p>)}
         </div>

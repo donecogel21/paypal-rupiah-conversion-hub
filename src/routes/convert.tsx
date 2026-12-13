@@ -27,7 +27,7 @@ export const Route = createFileRoute('/convert')({
           description: DESCRIPTION,
           url: `${SITE_URL}/convert`,
           areaServed: 'ID',
-          provider: { '@type': 'Organization', name: 'JasaTopPay (Done Cogel)', url: `${SITE_URL}/` },
+          provider: { '@type': 'Organization', name: 'DC CONVERT', url: `${SITE_URL}/` },
         }),
       }],
     };

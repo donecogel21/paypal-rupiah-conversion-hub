@@ -90,7 +90,7 @@ function LacakPage() {
           <OrderProgress status={data.status} isConvert={isConvert} />
           <div className="track-actions">
             <Button asChild>
-              <a href={whatsappUrl(`Halo Admin Done Cogel, saya ingin menanyakan status pesanan ID: ${data.id}`)} target="_blank" rel="noopener noreferrer">
+              <a href={whatsappUrl(`Halo Admin DC CONVERT, saya ingin menanyakan status pesanan ID: ${data.id}`)} target="_blank" rel="noopener noreferrer">
                 <MessageCircle />{tr('Hubungi admin via WhatsApp')}<ArrowRight />
               </a>
             </Button>

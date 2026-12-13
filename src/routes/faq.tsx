@@ -8,7 +8,7 @@ export const Route = createFileRoute('/faq')({
   head: () => ({
     ...pageMetadata(
       'FAQ Top Up, Convert & Jasa Bayar PayPal',
-      'Jawaban pertanyaan seputar jasa top up saldo PayPal, convert PayPal ke Rupiah, jasa bayar belanja, rate, lama proses, dan ketentuan layanan JasaTopPay (Done Cogel).',
+      'Jawaban pertanyaan seputar jasa top up saldo PayPal, convert PayPal ke Rupiah, jasa bayar belanja, rate, lama proses, dan ketentuan layanan DC CONVERT.',
       '/faq',
     ),
     scripts: [
@@ -52,7 +52,7 @@ function Page() {
       </p>
       <p>
         {tr(
-          'Penggunaan PayPal harus mengikuti ketentuan PayPal dan menggunakan identitas serta sumber dana yang sah. Done Cogel merupakan layanan independen, bukan bagian dari PayPal.',
+          'Penggunaan PayPal harus mengikuti ketentuan PayPal dan menggunakan identitas serta sumber dana yang sah. DC CONVERT merupakan layanan independen, bukan bagian dari PayPal.',
         )}
       </p>
       <ContactLink service="top up saldo PayPal" />

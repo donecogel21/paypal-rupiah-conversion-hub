@@ -12,7 +12,7 @@ import { approvedReviewsQuery, reviewStatsQuery, timeAgo } from '@/lib/reviews';
 import { TELEGRAM_URL } from '@/lib/paypal';
 
 export const Route = createFileRoute('/ulasan')({
-  head: () => pageMetadata('Ulasan Jasa Top Up Saldo PayPal', 'Ulasan pelanggan jasa top up saldo PayPal Done Cogel, ditampilkan setelah diperiksa admin.', '/ulasan'),
+  head: () => pageMetadata('Ulasan Jasa Top Up Saldo PayPal', 'Ulasan pelanggan jasa top up saldo PayPal DC CONVERT, ditampilkan setelah diperiksa admin.', '/ulasan'),
   component: UlasanPage,
 });
 

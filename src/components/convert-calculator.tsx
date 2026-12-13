@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, Check, MessageCircle, Search, ShieldCheck, X } from 'lucide-react';
+import { ArrowDownUp, ArrowRight, Check, LockKeyhole, MessageCircle, Search, ShieldCheck, Sparkles, X, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/auth-provider';
@@ -53,15 +53,22 @@ export function ConvertCalculator() {
   };
 
   const message = placed
-    ? `Halo Admin Done Cogel, saya ingin konfirmasi pesanan.\nID Transaksi: ${placed.id}\nLayanan: ${CONVERT_SERVICE}\nNominal: $${placed.usd} USD\nMetode kirim PayPal: Teman & Keluarga (Friends & Family)\nRate: ${placed.rate === null ? 'mohon dikonfirmasi' : `${rupiah(placed.rate)} per USD`}\nSaya menerima: ${placed.total === null ? 'mohon dikonfirmasi' : rupiah(placed.total)}\nCairkan ke: ${placed.method} ${placed.account}\nEmail PayPal pengirim: ${placed.email}\nMohon info alamat PayPal tujuan, terima kasih.`
+    ? `Halo Admin DC CONVERT, saya ingin konfirmasi pesanan.\nID Transaksi: ${placed.id}\nLayanan: ${CONVERT_SERVICE}\nNominal: $${placed.usd} USD\nMetode kirim PayPal: Teman & Keluarga (Friends & Family)\nRate: ${placed.rate === null ? 'mohon dikonfirmasi' : `${rupiah(placed.rate)} per USD`}\nSaya menerima: ${placed.total === null ? 'mohon dikonfirmasi' : rupiah(placed.total)}\nCairkan ke: ${placed.method} ${placed.account}\nEmail PayPal pengirim: ${placed.email}\nMohon info alamat PayPal tujuan, terima kasih.`
     : '';
 
   return (
     <>
       <form className="calculator calculator-flat" id="kalkulator-convert" onSubmit={submit}>
         <div className="calc-title">
-          <h2>{tr('Kalkulator Convert')}</h2>
-          <span className="rate-pill">{rate === null ? tr('Dikonfirmasi admin') : `1 USD = ${rupiah(rate)}`}</span>
+          <div className="calc-heading">
+            <span className="calc-emblem"><ArrowDownUp size={22} /></span>
+            <div><span className="calc-kicker">CONVERT PAYPAL</span><h2>{tr('Kalkulator Convert')}</h2></div>
+          </div>
+          <span className="rate-pill"><Sparkles size={13} />{rate === null ? tr('Dikonfirmasi admin') : `1 USD = ${rupiah(rate)}`}</span>
+        </div>
+        <div className="calc-assurances" aria-label={tr('Ringkasan layanan convert')}>
+          <span><Zap size={14} />5–15 {tr('menit')}</span>
+          <span><LockKeyhole size={14} />{tr('Wajib Teman & Keluarga (F&F)')}</span>
         </div>
         <dl className="rate-tiers">
           <div data-active={usd < CONVERT_THRESHOLD_USD}><dt>{tr('Di bawah')} ${CONVERT_THRESHOLD_USD}</dt><dd>{rupiah(rates.convert_rate_small)}</dd></div>
@@ -96,7 +103,7 @@ export function ConvertCalculator() {
         </div>
 
         <div className="calc-result">
-          <span>{tr('Rupiah yang Anda terima')}</span>
+          <div><span>{tr('Rupiah yang Anda terima')}</span><small>USD → IDR</small></div>
           <output aria-live="polite">{total === null ? tr('Dikonfirmasi admin') : rupiah(total)}</output>
         </div>
 

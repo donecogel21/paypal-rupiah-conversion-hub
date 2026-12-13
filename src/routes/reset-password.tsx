@@ -9,10 +9,10 @@ import { usePreferences } from '@/components/preferences';
 export const Route = createFileRoute('/reset-password')({
   head: () => ({
     meta: [
-      { title: 'Ganti Kata Sandi — Done Cogel' },
-      { name: 'description', content: 'Buat kata sandi baru untuk akun Done Cogel Anda.' },
-      { property: 'og:title', content: 'Ganti Kata Sandi — Done Cogel' },
-      { property: 'og:description', content: 'Buat kata sandi baru untuk akun Done Cogel Anda.' },
+      { title: 'Ganti Kata Sandi — DC CONVERT' },
+      { name: 'description', content: 'Buat kata sandi baru untuk akun DC CONVERT Anda.' },
+      { property: 'og:title', content: 'Ganti Kata Sandi — DC CONVERT' },
+      { property: 'og:description', content: 'Buat kata sandi baru untuk akun DC CONVERT Anda.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary' },
       { name: 'robots', content: 'noindex, nofollow' },
@@ -48,7 +48,7 @@ function ResetPage() {
   return (
     <main className="site-width auth-shell">
       <div className="panel auth-card">
-        <span className="eyebrow">{tr('AKUN DONE COGEL')}</span>
+        <span className="eyebrow">{tr('AKUN DC CONVERT')}</span>
         <h1>{tr('Buat kata sandi baru')}</h1>
         {canReset ? (
           <form className="form-stack" onSubmit={submit}>

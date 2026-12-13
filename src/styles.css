@@ -3,8 +3,8 @@
 @source "../src";
 @custom-variant dark (&:is(.dark *));
 
-/* Design: "ink & gold". Deep navy ink on warm paper, PayPal-gold highlights, a dark hero that
-   holds the top up calculator, large rounded panels. All colors are tokens below. */
+/* Design: "emerald atelier". Deep botanical green, warm ivory and brushed champagne gold.
+   Serif editorial headings and precision-built calculator panels create a distinct premium identity. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -30,25 +30,25 @@
   --color-gold: var(--gold);
   --color-gold-foreground: var(--ink);
   --radius-md: 12px;
-  --font-sans: 'DM Sans', system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
 }
 
 :root {
-  --ink: oklch(.21 .055 268);
-  --on-strong: oklch(.985 .008 95);
-  --gold: oklch(.86 .165 92);
-  --gold-soft: oklch(.955 .055 95);
-  --background: oklch(.985 .006 90);
+  --ink: oklch(.20 .045 165);
+  --on-strong: oklch(.985 .012 95);
+  --gold: oklch(.79 .125 82);
+  --gold-soft: oklch(.935 .04 88);
+  --background: oklch(.976 .012 88);
   --foreground: var(--ink);
-  --primary: oklch(.33 .125 268);
+  --primary: oklch(.32 .085 165);
   --primary-foreground: var(--on-strong);
-  --secondary: oklch(.955 .012 268);
-  --muted: oklch(.962 .008 90);
-  --muted-foreground: oklch(.47 .03 266);
+  --secondary: oklch(.94 .025 150);
+  --muted: oklch(.95 .014 88);
+  --muted-foreground: oklch(.46 .035 165);
   --accent: var(--gold-soft);
-  --card: oklch(1 0 0);
-  --border: oklch(.9 .014 268);
+  --card: oklch(.994 .008 90);
+  --border: oklch(.875 .025 150);
   --destructive: oklch(.55 .2 25);
   --destructive-soft: oklch(.955 .03 25);
   --telegram: oklch(.55 .13 231);
@@ -56,43 +56,43 @@
   --success-soft: oklch(.955 .04 160);
   --info: oklch(.5 .14 250);
   --info-soft: oklch(.95 .03 250);
-  --hero-bg: oklch(.2 .065 268);
-  --hero-bg-2: oklch(.27 .1 272);
-  --hero-foreground: oklch(.97 .01 95);
-  --hero-muted: oklch(.8 .03 268);
-  --hero-line: oklch(1 0 0 / .14);
+  --hero-bg: oklch(.17 .04 168);
+  --hero-bg-2: oklch(.27 .07 174);
+  --hero-foreground: oklch(.97 .015 90);
+  --hero-muted: oklch(.8 .035 155);
+  --hero-line: oklch(1 0 0 / .16);
   --paypal-glow: oklch(.75 .13 231);
   --paypal-logo-surface: oklch(.99 .005 250);
-  --overlay: oklch(.15 .04 268 / .6);
-  --shadow: 0 18px 50px oklch(.25 .06 268 / .1);
-  --shadow-strong: 0 30px 80px oklch(.12 .05 268 / .35);
-  --backdrop-line: oklch(.33 .125 268 / .05);
-  --backdrop-glow: .16;
-  --radius: 22px;
+  --overlay: oklch(.12 .035 165 / .68);
+  --shadow: 0 20px 60px oklch(.20 .04 165 / .10);
+  --shadow-strong: 0 35px 90px oklch(.11 .04 165 / .38);
+  --backdrop-line: oklch(.32 .085 165 / .045);
+  --backdrop-glow: .12;
+  --radius: 26px;
 }
 
 .dark {
-  --background: oklch(.165 .035 268);
-  --foreground: oklch(.96 .01 95);
+  --background: oklch(.135 .025 165);
+  --foreground: oklch(.96 .015 90);
   --primary: var(--gold);
   --primary-foreground: var(--ink);
-  --secondary: oklch(.25 .045 268);
-  --muted: oklch(.215 .04 268);
-  --muted-foreground: oklch(.76 .025 268);
-  --accent: oklch(.27 .05 268);
-  --card: oklch(.21 .042 268);
-  --border: oklch(.33 .045 268);
+  --secondary: oklch(.22 .03 160);
+  --muted: oklch(.18 .025 165);
+  --muted-foreground: oklch(.75 .025 155);
+  --accent: oklch(.25 .04 155);
+  --card: oklch(.19 .03 165);
+  --border: oklch(.31 .035 165);
   --destructive: oklch(.62 .19 25);
   --destructive-soft: oklch(.28 .07 25);
   --success: oklch(.76 .14 160);
   --success-soft: oklch(.27 .05 160);
   --info: oklch(.78 .11 250);
   --info-soft: oklch(.27 .05 250);
-  --hero-bg: oklch(.13 .035 268);
-  --hero-bg-2: oklch(.2 .07 272);
-  --shadow: 0 18px 50px oklch(0 0 0 / .35);
-  --backdrop-line: oklch(1 0 0 / .04);
-  --backdrop-glow: .22;
+  --hero-bg: oklch(.11 .025 165);
+  --hero-bg-2: oklch(.21 .05 172);
+  --shadow: 0 20px 60px oklch(0 0 0 / .35);
+  --backdrop-line: oklch(1 0 0 / .035);
+  --backdrop-glow: .17;
 }
 
 * { box-sizing: border-box; border-color: var(--border); }
@@ -715,4 +715,266 @@ details p { padding-bottom: 20px; color: var(--muted-foreground); }
 @media (prefers-reduced-motion: reduce) {
   .tp-paypal-art *, .tp-paypal-art *::after, .tp-paypal-art::before { animation: none; }
   .tp-motion-toggle { display: none; }
+}
+
+/* DC CONVERT — complete emerald atelier visual identity */
+body {
+  background:
+    radial-gradient(circle at 8% 4%, color-mix(in oklch, var(--gold) 8%, transparent), transparent 28rem),
+    var(--background);
+  letter-spacing: -.012em;
+}
+.site-backdrop { background-size: 72px 72px; }
+.site-width { max-width: 1220px; }
+h1, h2, h3 { letter-spacing: -.035em; }
+
+.site-header {
+  background: color-mix(in oklch, var(--background) 82%, transparent);
+  backdrop-filter: blur(20px) saturate(1.25);
+  border-bottom-color: color-mix(in oklch, var(--primary) 14%, transparent);
+}
+.nav-inner { height: 82px; }
+.brand { gap: 12px; }
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px 15px 15px 5px;
+  background: var(--hero-bg);
+  color: var(--gold);
+  border: 1px solid color-mix(in oklch, var(--gold) 58%, transparent);
+  box-shadow: inset 0 0 0 4px color-mix(in oklch, var(--gold) 7%, transparent), 0 8px 20px color-mix(in oklch, var(--hero-bg) 18%, transparent);
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: -.06em;
+  transform: none;
+}
+.brand-copy { display: block; font-size: 19px; letter-spacing: .015em; text-transform: uppercase; }
+.brand small { font-size: 8px; letter-spacing: .19em; margin-top: 6px; }
+.desktop-nav { gap: 2px; }
+.desktop-nav a { padding: 9px 13px; color: var(--muted-foreground); }
+.desktop-nav a:hover { color: var(--foreground); background: var(--secondary); }
+.desktop-nav .nav-active { color: var(--primary-foreground); background: var(--primary); }
+.preference-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--card) 82%, transparent);
+}
+.preference-globe { color: var(--muted-foreground); flex-shrink: 0; }
+.preference-controls select {
+  border: 0;
+  outline: 0;
+  padding: 2px;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.preference-controls option { background: var(--card); color: var(--foreground); }
+.preference-divider { width: 1px; height: 15px; background: var(--border); }
+.preference-theme { width: 26px; height: 26px; padding: 0; color: var(--primary); }
+.preference-theme:hover { color: var(--primary); }
+
+.hero {
+  width: min(calc(100% - 32px), 1440px);
+  margin: 18px auto 0;
+  border: 1px solid var(--hero-line);
+  border-radius: 38px;
+  background:
+    radial-gradient(circle at 78% 18%, color-mix(in oklch, var(--gold) 11%, transparent), transparent 28%),
+    linear-gradient(135deg, var(--hero-bg), var(--hero-bg-2));
+  box-shadow: 0 30px 90px color-mix(in oklch, var(--hero-bg) 18%, transparent);
+}
+.hero::before { border-color: var(--gold); opacity: .09; }
+.hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr); gap: 64px; }
+.hero-badge { background: oklch(1 0 0 / .04); backdrop-filter: blur(8px); letter-spacing: .13em; }
+.hero-copy h1 { max-width: 720px; font-size: clamp(44px, 5.7vw, 76px); font-weight: 600; line-height: 1.02; letter-spacing: -.05em; }
+.hero-copy h1 em { color: var(--gold); font-style: italic; font-weight: 500; }
+.hero-copy > p { line-height: 1.75; }
+.hero-stats { gap: 0; margin: 32px 0; border-block: 1px solid var(--hero-line); }
+.hero-stats > div { flex: 1; padding: 18px; border: 0; border-right: 1px solid var(--hero-line); border-radius: 0; background: transparent; }
+.hero-stats > div:first-child { padding-left: 0; }
+.hero-stats > div:last-child { border-right: 0; }
+.hero-stats dd { font-size: 26px; font-weight: 600; }
+.hero-actions a { transition: transform .25s, background .25s; }
+.hero-actions a:hover { transform: translateY(-2px); }
+.payment-strip { margin-top: 42px; }
+.payment-logos li { border-radius: 10px; font-family: var(--font-sans); font-size: 12px; letter-spacing: .02em; }
+
+.tp-calc { border-radius: 32px; z-index: 0; }
+.tp-calc::before { inset: -2px; opacity: .7; }
+.calculator,
+.calculator-flat {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 30px;
+  gap: 16px;
+  border: 1px solid color-mix(in oklch, var(--gold) 32%, var(--border));
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in oklch, var(--gold) 11%, transparent), transparent 16rem),
+    linear-gradient(150deg, var(--card), color-mix(in oklch, var(--card) 92%, var(--gold-soft)));
+  box-shadow: var(--shadow-strong);
+}
+.calc-title { align-items: flex-start; padding-bottom: 17px; border-bottom: 1px solid var(--border); }
+.calc-heading { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.calc-emblem {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px 16px 16px 6px;
+  background: var(--hero-bg);
+  color: var(--gold);
+  border: 1px solid color-mix(in oklch, var(--gold) 30%, transparent);
+  box-shadow: 0 10px 22px color-mix(in oklch, var(--hero-bg) 16%, transparent);
+}
+.calc-kicker { display: block; margin-bottom: 4px; color: var(--muted-foreground); font-size: 9px; font-weight: 800; letter-spacing: .18em; }
+.calc-title h2 { font-size: 26px; font-weight: 600; }
+.rate-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  background: var(--gold);
+  color: var(--ink);
+  border: 1px solid color-mix(in oklch, var(--gold) 70%, var(--ink));
+  font-size: 11px;
+  white-space: nowrap;
+}
+.calc-assurances { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 10px 13px; border-radius: 13px; background: var(--muted); color: var(--muted-foreground); }
+.calc-assurances span { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; }
+.calc-assurances svg { color: var(--primary); }
+.field > span { color: var(--muted-foreground); font-size: 11px; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; }
+.field input, .field select, .field textarea {
+  min-height: 46px;
+  border-radius: 13px;
+  background: color-mix(in oklch, var(--card) 88%, var(--background));
+}
+.amount-input {
+  padding: 9px 18px;
+  border: 1px solid color-mix(in oklch, var(--primary) 20%, var(--border));
+  border-radius: 18px;
+  background: var(--muted);
+  box-shadow: inset 0 1px 3px color-mix(in oklch, var(--foreground) 5%, transparent);
+}
+.amount-input:focus-within { border-color: var(--gold); box-shadow: 0 0 0 4px color-mix(in oklch, var(--gold) 18%, transparent); }
+.amount-input > span:first-child { color: var(--primary); font-family: var(--font-display); font-size: 28px; }
+.amount-input > span:last-child { font-size: 11px; letter-spacing: .12em; }
+.amount-input input { font-size: 42px; font-weight: 600; }
+.chip-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.chip { padding: 8px 6px; border-radius: 12px; background: var(--card); font-size: 13px; transition: transform .2s, background .2s, border-color .2s; }
+.chip:hover { transform: translateY(-2px); border-color: var(--gold); }
+.chip[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); box-shadow: 0 7px 16px color-mix(in oklch, var(--primary) 20%, transparent); }
+.rate-tiers { gap: 10px; }
+.rate-tiers > div { padding: 13px 15px; border-radius: 15px; background: var(--muted); }
+.rate-tiers > div[data-active="true"] { border-color: var(--gold); background: var(--gold-soft); box-shadow: inset 3px 0 0 var(--gold); }
+.rate-tiers dd { font-size: 20px; font-weight: 600; }
+.calc-result {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 22px;
+  border: 1px solid color-mix(in oklch, var(--gold) 32%, transparent);
+  border-radius: 19px;
+  background: linear-gradient(120deg, var(--hero-bg), var(--hero-bg-2));
+  color: var(--hero-foreground);
+}
+.calc-result::after { content: ''; position: absolute; width: 130px; height: 130px; right: -65px; top: -78px; border: 22px solid color-mix(in oklch, var(--gold) 12%, transparent); border-radius: 50%; pointer-events: none; }
+.calc-result span { color: var(--hero-muted); font-size: 12px; font-weight: 700; letter-spacing: .03em; }
+.calc-result output { position: relative; z-index: 1; color: var(--gold); font-size: 32px; font-weight: 600; letter-spacing: -.035em; }
+.calculator .order-button {
+  height: 56px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 0 12px 26px color-mix(in oklch, var(--gold) 20%, transparent);
+  letter-spacing: -.01em;
+}
+.calculator .order-button:hover { background: var(--gold); color: var(--ink); opacity: .92; transform: translateY(-2px); }
+.calc-footnote { justify-content: center; text-align: center; font-size: 11px; }
+
+.section { padding-top: 100px; }
+.section-heading h2, .page-heading h1, .reading h1 { font-weight: 600; }
+.section-heading h2 { font-size: clamp(34px, 4.2vw, 52px); }
+.page-heading h1 { font-size: clamp(40px, 5.2vw, 62px); }
+.eyebrow { border: 1px solid color-mix(in oklch, var(--primary) 18%, transparent); background: transparent; letter-spacing: .18em; }
+.panel, .bento-item, .article-card, .service-duo a, .tp-guide-card, .explain-grid article, details {
+  border-color: color-mix(in oklch, var(--primary) 13%, var(--border));
+  box-shadow: 0 1px 0 color-mix(in oklch, var(--card) 70%, transparent);
+}
+.panel, .article-card, .service-duo a, .tp-guide-card, .explain-grid article { transition: transform .3s, border-color .3s, box-shadow .3s; }
+.article-card:hover, .service-duo a:hover, .tp-guide-card:hover, .explain-grid article:hover { border-color: color-mix(in oklch, var(--gold) 65%, var(--border)); box-shadow: var(--shadow); }
+.bento-item { min-height: 205px; }
+.bento-0 { background: linear-gradient(135deg, var(--hero-bg), var(--hero-bg-2)); }
+.bento-3 { background: linear-gradient(135deg, var(--gold), var(--gold-soft)); }
+.bento-item h3, .service-duo h3, .tp-guide-body h3 { font-weight: 600; }
+.service-duo a { position: relative; overflow: hidden; padding: 30px; }
+.service-duo a::before { content: ''; position: absolute; inset: 0 auto auto 0; width: 100%; height: 3px; background: var(--gold); transform: scaleX(.22); transform-origin: left; transition: transform .3s; }
+.service-duo a:hover::before { transform: scaleX(1); }
+.service-duo a:first-child { background: linear-gradient(135deg, var(--hero-bg), var(--hero-bg-2)); color: var(--hero-foreground); }
+.service-duo a:first-child p { color: var(--hero-muted); opacity: 1; }
+.tp-guide-card { border-radius: 28px; }
+.tp-guide-art { background: radial-gradient(ellipse at center, color-mix(in oklch, var(--gold) 14%, var(--muted)), var(--muted)); }
+.explain-grid article > span { background: transparent; border: 1px solid var(--border); }
+.telegram-band, .cta-band { border-radius: 30px; }
+.cta-band { background: linear-gradient(120deg, var(--hero-bg), var(--hero-bg-2)); color: var(--hero-foreground); }
+.cta-band p { color: var(--hero-muted); opacity: 1; }
+.cta-band a { background: var(--gold); color: var(--ink); }
+.cta-band a:hover { background: var(--gold); }
+.cv-ticker { border-radius: 14px; background: color-mix(in oklch, var(--card) 82%, transparent); }
+.point-list li { padding: 16px; border: 1px solid var(--border); border-radius: 18px; background: color-mix(in oklch, var(--card) 85%, transparent); }
+.disclaimer-note { border-left: 3px solid var(--gold); background: color-mix(in oklch, var(--gold-soft) 50%, transparent); }
+.sub-heading { font-weight: 600; }
+.plain-steps li::marker { color: var(--primary); font-weight: 800; }
+.floating-review { background: color-mix(in oklch, var(--card) 90%, transparent); backdrop-filter: blur(16px); }
+.site-footer { margin-top: 110px; border-radius: 38px 38px 0 0; background: linear-gradient(150deg, var(--hero-bg), var(--hero-bg-2)); }
+.footer-grid h4 { letter-spacing: .06em; text-transform: uppercase; font-size: 12px; }
+.footer-social a { transition: transform .2s, border-color .2s; }
+.footer-social a:hover { transform: translateY(-3px); border-color: var(--gold); }
+
+@media (max-width: 1020px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 38px; }
+  .hero-copy h1 { max-width: 760px; }
+  .tp-calc { width: min(100%, 680px); margin: 0 auto; }
+}
+@media (max-width: 720px) {
+  .nav-inner { height: 74px; gap: 8px; }
+  .brand { gap: 9px; }
+  .brand-mark { width: 40px; height: 40px; border-radius: 13px 13px 13px 5px; }
+  .brand-copy { font-size: 16px; }
+  .brand small { font-size: 6.5px; letter-spacing: .14em; }
+  .preference-controls { gap: 3px; padding-left: 7px; }
+  .hero { width: calc(100% - 16px); margin-top: 8px; border-radius: 27px; }
+  .hero-copy h1 { font-size: clamp(40px, 12vw, 58px); }
+  .hero-stats > div { padding: 15px 10px; }
+  .hero-stats > div:first-child { padding-left: 0; }
+  .hero-stats dd { font-size: 20px; }
+  .calculator, .calculator-flat { padding: 22px; border-radius: 24px; }
+  .calc-title h2 { font-size: 23px; }
+  .calc-emblem { flex-basis: 43px; width: 43px; height: 43px; border-radius: 14px 14px 14px 5px; }
+  .rate-pill { font-size: 10px; }
+  .calc-result { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .calc-result output { font-size: clamp(27px, 8vw, 34px); }
+  .section { padding-top: 72px; }
+  .bento-item { min-height: 0; }
+  .site-footer { margin-top: 80px; border-radius: 28px 28px 0 0; }
+}
+@media (max-width: 420px) {
+  .site-width { padding-left: 16px; padding-right: 16px; }
+  .brand-copy { font-size: 15px; }
+  .brand small { letter-spacing: .1em; }
+  .preference-globe, .preference-divider { display: none; }
+  .calculator, .calculator-flat { padding: 17px; }
+  .calc-heading { gap: 10px; }
+  .calc-title h2 { font-size: 21px; }
+  .calc-kicker { font-size: 8px; }
+  .chip { font-size: 12px; padding-inline: 3px; }
+  .amount-input input { font-size: 36px; }
+  .calc-assurances { gap: 7px; }
 }

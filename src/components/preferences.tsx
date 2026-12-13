@@ -78,48 +78,28 @@ export function PreferenceControls() {
   const { language, setLanguage, dark, toggleTheme, tr } = usePreferences();
 
   return (
-    <div
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '4px',
-        backgroundColor: 'var(--muted)',
-        border: '1px solid var(--border)',
-        borderRadius: '9999px',
-        padding: '3px 8px',
-      }}
-    >
-      <Globe size={13} style={{ color: 'var(--muted-foreground)', flexShrink: 0 }} aria-hidden="true" />
+    <div className="preference-controls">
+      <Globe size={13} className="preference-globe" aria-hidden="true" />
       <select
         aria-label={tr('Pilih bahasa')}
         value={language}
         onChange={(e) => setLanguage(e.target.value === 'en' ? 'en' : 'id')}
-        style={{
-          border: 'none',
-          backgroundColor: 'transparent',
-          fontSize: '11px',
-          fontWeight: 700,
-          color: 'var(--foreground)',
-          cursor: 'pointer',
-          outline: 'none',
-          padding: '2px 4px',
-        }}
       >
-        <option value="id" style={{ background: 'var(--card)', color: 'var(--foreground)' }}>ID</option>
-        <option value="en" style={{ background: 'var(--card)', color: 'var(--foreground)' }}>EN</option>
+        <option value="id">ID</option>
+        <option value="en">EN</option>
       </select>
 
-      <span style={{ color: 'var(--border)', userSelect: 'none' }}>|</span>
+      <span className="preference-divider" aria-hidden="true" />
 
       <Button
         variant="ghost"
         size="icon"
+        className="preference-theme"
         onClick={toggleTheme}
-        style={{ width: '24px', height: '24px', padding: 0, borderRadius: '50%' }}
         aria-label={tr(dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap')}
         title={tr(dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap')}
       >
-        {dark ? <Sun size={14} style={{ color: '#f59e0b' }} /> : <Moon size={14} />}
+        {dark ? <Sun size={14} /> : <Moon size={14} />}
       </Button>
     </div>
   );

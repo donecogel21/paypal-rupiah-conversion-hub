@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, Check, MessageCircle, Search, ShieldCheck, X } from 'lucide-react';
+import { ArrowRight, Check, LockKeyhole, MessageCircle, Search, ShieldCheck, Sparkles, WalletCards, X, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/auth-provider';
@@ -49,15 +49,22 @@ export function Calculator() {
   };
 
   const message = placed
-    ? `Halo Admin Done Cogel, saya ingin konfirmasi pesanan.\nID Transaksi: ${placed.id}\nLayanan: ${TOPUP_SERVICE}\nNominal top up: $${placed.usd} USD\nRate: ${rupiah(TOPUP_RATE)} per USD\nTotal bayar: ${rupiah(placed.total)}\nBayar melalui: ${placed.method}\nEmail PayPal tujuan: ${placed.email}\nMohon diproses, terima kasih.`
+    ? `Halo Admin DC CONVERT, saya ingin konfirmasi pesanan.\nID Transaksi: ${placed.id}\nLayanan: ${TOPUP_SERVICE}\nNominal top up: $${placed.usd} USD\nRate: ${rupiah(TOPUP_RATE)} per USD\nTotal bayar: ${rupiah(placed.total)}\nBayar melalui: ${placed.method}\nEmail PayPal tujuan: ${placed.email}\nMohon diproses, terima kasih.`
     : '';
 
   return (
     <>
       <form className="calculator" id="kalkulator" onSubmit={submit}>
         <div className="calc-title">
-          <h2>{tr('Kalkulator Top Up')}</h2>
-          <span className="rate-pill">1 USD = {rupiah(TOPUP_RATE)}</span>
+          <div className="calc-heading">
+            <span className="calc-emblem"><WalletCards size={22} /></span>
+            <div><span className="calc-kicker">TOP UP PAYPAL</span><h2>{tr('Kalkulator Top Up')}</h2></div>
+          </div>
+          <span className="rate-pill"><Sparkles size={13} />1 USD = {rupiah(TOPUP_RATE)}</span>
+        </div>
+        <div className="calc-assurances" aria-label={tr('Ringkasan layanan top up')}>
+          <span><Zap size={14} />5–15 {tr('menit')}</span>
+          <span><LockKeyhole size={14} />{tr('Tanpa kata sandi PayPal')}</span>
         </div>
 
         <label className="field" htmlFor="usd"><span>{tr('Nominal top up')}</span></label>
@@ -86,7 +93,7 @@ export function Calculator() {
         </div>
 
         <div className="calc-result">
-          <span>{tr('Total yang Anda bayar')}</span>
+          <div><span>{tr('Total yang Anda bayar')}</span><small>USD → IDR</small></div>
           <output aria-live="polite">{rupiah(total)}</output>
         </div>
 

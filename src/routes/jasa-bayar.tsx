@@ -42,7 +42,7 @@ function PayForMePage() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const message = `Halo Admin Done Cogel, saya ingin memakai Jasa Bayar Belanja.\nTautan: ${url}\nTotal di toko: ${amount}\nCatatan: ${note || '-'}\nMohon info total pembayaran dalam Rupiah.`;
+    const message = `Halo Admin DC CONVERT, saya ingin memakai Jasa Bayar Belanja.\nTautan: ${url}\nTotal di toko: ${amount}\nCatatan: ${note || '-'}\nMohon info total pembayaran dalam Rupiah.`;
     window.open(whatsappUrl(message), '_blank', 'noopener,noreferrer');
   };
 

@@ -16,9 +16,9 @@ export const Route = createFileRoute('/_authenticated/admin')({
   },
   head: () => ({
     meta: [
-      { title: 'Panel Admin — Done Cogel' },
+      { title: 'Panel Admin — DC CONVERT' },
       { name: 'description', content: 'Kelola pesanan top up dan ulasan pelanggan.' },
-      { property: 'og:title', content: 'Panel Admin — Done Cogel' },
+      { property: 'og:title', content: 'Panel Admin — DC CONVERT' },
       { property: 'og:description', content: 'Kelola pesanan top up dan ulasan pelanggan.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary' },
@@ -141,7 +141,7 @@ function OrdersTab() {
                 </select>
               </label>
               <Button asChild size="sm" variant="ghost">
-                <a href={`https://wa.me/${o.whatsapp.replace(/\D/g, '').replace(/^0/, '62')}?text=${encodeURIComponent(`Halo ${o.customer_name}, ini admin Done Cogel mengenai pesanan top up ${o.id}.`)}`} target="_blank" rel="noopener noreferrer"><MessageCircle />Chat pelanggan</a>
+                <a href={`https://wa.me/${o.whatsapp.replace(/\D/g, '').replace(/^0/, '62')}?text=${encodeURIComponent(`Halo ${o.customer_name}, ini admin DC CONVERT mengenai pesanan top up ${o.id}.`)}`} target="_blank" rel="noopener noreferrer"><MessageCircle />Chat pelanggan</a>
               </Button>
             </div>
           </li>
