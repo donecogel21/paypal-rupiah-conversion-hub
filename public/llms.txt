@@ -3,14 +3,14 @@
 > Layanan jasa PayPal terpercaya di Indonesia: Jasa Top Up Saldo PayPal, Jasa Convert PayPal ke Rupiah, dan Jasa Bayar Belanja di website luar negeri. Layanan independen, tidak berafiliasi dengan PayPal.
 
 ## Layanan Utama
-- [Jasa Top Up Saldo PayPal](https://paypal-rupiah-conversion-hub.vercel.app/): isi saldo PayPal dengan pembayaran Rupiah lewat BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, dan ShopeePay. Rate mulai Rp 18.500 per USD, proses 5–15 menit setelah pembayaran tervalidasi.
-- [Jasa Convert PayPal ke Rupiah](https://paypal-rupiah-conversion-hub.vercel.app/convert): cairkan saldo PayPal ke rekening bank lokal atau e-wallet (BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, ShopeePay). Rate di bawah $100 adalah Rp 14.000 per USD; nominal mulai $100 dikonfirmasi admin via WhatsApp.
-- [Jasa Bayar Belanja Website Luar Negeri](https://paypal-rupiah-conversion-hub.vercel.app/jasa-bayar): layanan checkout/pembayaran belanja di eBay, Amazon, Etsy, langganan aplikasi (Zoom, Canva, Netflix, hosting), kursus online, game/Steam, dan invoice freelance.
+- [Jasa Top Up Saldo PayPal](https://jasatoppay.my.id/): isi saldo PayPal dengan pembayaran Rupiah lewat BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, dan ShopeePay. Rate mulai Rp 18.500 per USD, proses 5–15 menit setelah pembayaran tervalidasi.
+- [Jasa Convert PayPal ke Rupiah](https://jasatoppay.my.id/convert): cairkan saldo PayPal ke rekening bank lokal atau e-wallet (BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay, ShopeePay). Rate di bawah $100 adalah Rp 14.000 per USD; nominal mulai $100 dikonfirmasi admin via WhatsApp.
+- [Jasa Bayar Belanja Website Luar Negeri](https://jasatoppay.my.id/jasa-bayar): layanan checkout/pembayaran belanja di eBay, Amazon, Etsy, langganan aplikasi (Zoom, Canva, Netflix, hosting), kursus online, game/Steam, dan invoice freelance.
 
 ## Halaman Informasi & Pelacakan
-- [Lacak Pesanan](https://paypal-rupiah-conversion-hub.vercel.app/lacak): cek status pesanan Top Up & Convert dengan ID transaksi.
-- [Ulasan Pelanggan](https://paypal-rupiah-conversion-hub.vercel.app/ulasan): ulasan asli pelanggan terverifikasi.
-- [Blog Edukasi PayPal](https://paypal-rupiah-conversion-hub.vercel.app/blog): artikel cara top up, convert saldo PayPal, jasa bayar, dan keamanan akun.
-- [Panduan Lengkap](https://paypal-rupiah-conversion-hub.vercel.app/panduan)
-- [FAQ & Ketentuan Layanan](https://paypal-rupiah-conversion-hub.vercel.app/faq)
-- [Kontak Resmi](https://paypal-rupiah-conversion-hub.vercel.app/lokasi): WhatsApp +6288274325328, Telegram @paypaldonecogel, Email support@donecogel.com. Jam layanan Senin–Sabtu 08.00–22.00 WIB, Minggu/Hari Libur 10.00–20.00 WIB.
+- [Lacak Pesanan](https://jasatoppay.my.id/lacak): cek status pesanan Top Up & Convert dengan ID transaksi.
+- [Ulasan Pelanggan](https://jasatoppay.my.id/ulasan): ulasan asli pelanggan terverifikasi.
+- [Blog Edukasi PayPal](https://jasatoppay.my.id/blog): artikel cara top up, convert saldo PayPal, jasa bayar, dan keamanan akun.
+- [Panduan Lengkap](https://jasatoppay.my.id/panduan)
+- [FAQ & Ketentuan Layanan](https://jasatoppay.my.id/faq)
+- [Kontak Resmi](https://jasatoppay.my.id/lokasi): WhatsApp +6288274325328, Telegram @paypaldonecogel, Email support@donecogel.com. Jam layanan Senin–Sabtu 08.00–22.00 WIB, Minggu/Hari Libur 10.00–20.00 WIB.
