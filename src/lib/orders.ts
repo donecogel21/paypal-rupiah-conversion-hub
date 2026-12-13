@@ -46,7 +46,7 @@ export const myOrdersQuery = (userId: string) =>
     queryFn: async () => {
       const { data, error } = await supabase
         .from('transactions')
-        .select('id, status, amount_usd, total_idr, payment_method, paypal_email, admin_note, created_at')
+        .select('id, service, status, amount_usd, rate_idr, total_idr, payment_method, payout_account, paypal_email, admin_note, created_at')
         .eq('user_id', userId)
         .order('created_at', { ascending: false })
         .limit(50);
