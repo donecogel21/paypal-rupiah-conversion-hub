@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://paypal-rupiah-conversion-hub.lovable.app';
+export const SITE_URL = 'https://paypal-rupiah-conversion-hub.vercel.app';
 
 /** The only pages search engines may index (owner wants 10). Every other page gets noindex. */
 export const INDEXED_PAGES = ['/', '/convert', '/jasa-bayar', '/lacak', '/ulasan', '/blog', '/panduan', '/faq', '/tentang', '/lokasi'] as const;
