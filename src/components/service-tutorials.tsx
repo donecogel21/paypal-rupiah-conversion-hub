@@ -66,7 +66,13 @@ export function ServiceTutorials({ compact = false }: { compact?: boolean }) {
               <span className="tp-guide-side tp-guide-side-left"><Landmark size={25} /></span>
               <div className="tp-guide-phone">
                 <span className="tp-guide-speaker" />
-                <img src="/paypal-logo.svg" alt="" width={259} height={259} loading="lazy" />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width={48} height={48} fill="none" aria-hidden="true">
+                  <rect x="7" y="7" width="50" height="50" rx="15" fill="#0A4DA2" stroke="#38BDF8" strokeWidth="2" />
+                  <path d="M19 16 H45 M40.5 12.5 L45 16 L40.5 19.5" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="32" cy="32" r="9.5" fill="#1668C4" stroke="#FFFFFF" strokeWidth="2" />
+                  <text x="32" y="36.3" textAnchor="middle" fill="#FFFFFF" fontFamily="system-ui, -apple-system, sans-serif" fontSize="12.5" fontWeight="800">$</text>
+                  <path d="M45 48 H19 M23.5 44.5 L19 48 L23.5 51.5" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
                 <span className="tp-guide-phone-line" /><span className="tp-guide-phone-line tp-guide-phone-line-short" />
                 <span className="tp-guide-check"><Check size={15} /></span>
               </div>
