@@ -33,7 +33,7 @@
     {
       "t": "Rate Top Up Saldo PayPal: Rp 18.500 per USD",
       "d": "Cara membaca rate top up dan menghitung total pembayaran untuk nominal berapa pun.",
-      "full": "Rate top up saldo PayPal di Done Cogel adalah Rp 18.500 untuk setiap 1 USD, dan berlaku sama untuk semua nominal. Cara menghitungnya sederhana: nominal USD dikali 18.500. Contohnya, top up $10 berarti Rp 185.000, $50 berarti Rp 925.000, dan $100 berarti Rp 1.850.000. Rate jasa top up berbeda dari kurs tengah bank karena sudah mencakup penyediaan saldo dan proses pengirimannya. Rate dapat berubah mengikuti kondisi pasar, jadi selalu konfirmasikan rate terbaru kepada admin sebelum membayar. Total yang tampil di kalkulator adalah hitungan awal; angka final adalah yang dikonfirmasi admin di WhatsApp."
+      "full": "Rate top up saldo PayPal di DC CONVERT adalah Rp 18.500 untuk setiap 1 USD, dan berlaku sama untuk semua nominal. Cara menghitungnya sederhana: nominal USD dikali 18.500. Contohnya, top up $10 berarti Rp 185.000, $50 berarti Rp 925.000, dan $100 berarti Rp 1.850.000. Rate jasa top up berbeda dari kurs tengah bank karena sudah mencakup penyediaan saldo dan proses pengirimannya. Rate dapat berubah mengikuti kondisi pasar, jadi selalu konfirmasikan rate terbaru kepada admin sebelum membayar. Total yang tampil di kalkulator adalah hitungan awal; angka final adalah yang dikonfirmasi admin di WhatsApp."
     },
     {
       "t": "Bahaya Menggunakan VPN Saat Akses PayPal",
@@ -73,7 +73,7 @@
     {
       "t": "Refund Policy: Hak Anda Sebagai Pengguna",
       "d": "Ketahui kapan dana Anda bisa dikembalikan jika terjadi kesalahan pengiriman.",
-      "full": "Proses pengembalian dana (refund) bisa dilakukan maksimal dalam waktu 180 hari sejak transaksi. Dana refund akan kembali ke saldo asal (jika pakai saldo) atau ke limit kartu (jika pakai kartu). Di Done Cogel, kami menjamin refund 100% jika kesalahan murni dari pihak kami."
+      "full": "Proses pengembalian dana (refund) bisa dilakukan maksimal dalam waktu 180 hari sejak transaksi. Dana refund akan kembali ke saldo asal (jika pakai saldo) atau ke limit kartu (jika pakai kartu). Di DC CONVERT, kami menjamin refund 100% jika kesalahan murni dari pihak kami."
     },
     {
       "t": "Tips Aman Top Up Saldo PayPal",
@@ -83,7 +83,7 @@
     {
       "t": "Cara Mengamankan Akun PayPal dari Hacker",
       "d": "Tips keamanan siber dasar untuk melindungi aset digital Anda.",
-      "full": "Selain mengaktifkan 2FA, selalu periksa URL browser sebelum login (pastikan alamat resmi paypal.com). Jangan pernah mengklik tautan dari email mencurigakan (phishing) yang berpura-pura meminta Anda memperbarui password. Tim keamanan Done Cogel selalu mengedukasi member untuk menjaga kerahasiaan data pribadi."
+      "full": "Selain mengaktifkan 2FA, selalu periksa URL browser sebelum login (pastikan alamat resmi paypal.com). Jangan pernah mengklik tautan dari email mencurigakan (phishing) yang berpura-pura meminta Anda memperbarui password. Tim keamanan DC CONVERT selalu mengedukasi member untuk menjaga kerahasiaan data pribadi."
     },
     {
       "t": "Pentingnya Menjaga Reputasi & Trust Score Akun",
@@ -185,6 +185,7 @@
       "full": "Rate top up adalah jumlah Rupiah yang Anda bayar untuk setiap 1 USD saldo PayPal. Rate top up saldo PayPal saat ini Rp 18.500 per USD dan sama untuk semua nominal.\n\nRumusnya: total bayar = nominal USD × 18.500. Beberapa contoh: $5 = Rp 92.500, $10 = Rp 185.000, $25 = Rp 462.500, $50 = Rp 925.000, $100 = Rp 1.850.000.\n\nRate jasa top up tidak sama dengan kurs yang Anda lihat di berita atau aplikasi bank. Kurs tersebut adalah kurs tengah pasar, sedangkan rate top up sudah mencakup penyediaan saldo dan proses pengirimannya.\n\nRate dapat berubah mengikuti kondisi pasar. Kalkulator di website memberi hitungan awal; angka yang berlaku adalah yang dikonfirmasi admin saat Anda memesan. Bayarlah sesuai total yang dikonfirmasi agar pembayaran cepat tervalidasi."
     },
     {
+      {
       "t": "Keamanan Top Up: Data yang Boleh dan Tidak Boleh Dibagikan",
       "full": "Untuk top up saldo PayPal, satu-satunya data akun yang dibutuhkan adalah alamat email PayPal Anda. Saldo dikirim ke email itu, sama seperti orang lain mengirim uang kepada Anda.\n\nData yang tidak pernah diperlukan: kata sandi PayPal, kode OTP, kode keamanan dari aplikasi autentikasi, atau akses login ke email Anda. Jika ada pihak yang memintanya dengan alasan top up, hentikan transaksi.\n\nSebelum membayar, cocokkan tiga hal dengan admin: rate, total pembayaran, dan tujuan pembayaran. Periksa ulang ejaan email PayPal tujuan. Setelah membayar, simpan bukti bayar dan ID transaksi sampai saldo masuk.\n\nSaat memeriksa saldo, buka PayPal dari alamat resmi paypal.com atau aplikasi resminya, bukan dari tautan yang dikirim lewat pesan. Aktifkan verifikasi dua langkah di akun PayPal Anda agar saldo tetap aman setelah top up."
     }
