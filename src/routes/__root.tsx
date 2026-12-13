@@ -95,13 +95,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "keywords",
         content:
-          "jasa top up saldo paypal, top up paypal, isi saldo paypal, jasa bayar, jasa bayar belanja luar negeri, jasa convert paypal, convert paypal ke rupiah, top up paypal via dana, top up paypal via bca, jasatoppay, done cogel",
+          "jasa top up saldo paypal, top up paypal, isi saldo paypal, jasa bayar, jasa bayar belanja luar negeri, jasa convert paypal, convert paypal ke rupiah, top up paypal via dana, top up paypal via bca, dc convert",
       },
-      { name: "author", content: "JasaTopPay (Done Cogel)" },
-      { property: "og:site_name", content: "JasaTopPay — Done Cogel" },
+      { name: "author", content: "DC CONVERT" },
+      { property: "og:site_name", content: "DC CONVERT" },
       {
         property: "og:title",
-        content: "JasaTopPay — Jasa Top Up Saldo PayPal, Convert & Jasa Bayar",
+        content: "DC CONVERT — Jasa Top Up Saldo PayPal, Convert & Jasa Bayar",
       },
       {
         property: "og:description",
@@ -132,10 +132,9 @@ function RootShell({ children }: { children: ReactNode }) {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "FinancialService",
-    "name": "JasaTopPay",
-    "alternateName": ["Done Cogel", "TransferCepat"],
-    "url": "https://jasatoppay.com",
-    "logo": "https://jasatoppay.com/favicon.svg",
+    "name": "DC CONVERT",
+    "url": SITE_URL,
+    "logo": `${SITE_URL}/favicon.svg`,
     "sameAs": ["https://t.me/paypaldonecogel"],
     "description":
       "Jasa top up saldo PayPal, jasa convert PayPal ke Rupiah, dan jasa bayar belanja luar negeri di Indonesia melalui bank lokal dan e-wallet.",
@@ -160,14 +159,14 @@ function RootShell({ children }: { children: ReactNode }) {
     "paymentAccepted": "Bank Transfer, BCA, Mandiri, BNI, BRI, DANA, GoPay, OVO, ShopeePay",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Layanan Jasa PayPal JasaTopPay",
+      "name": "Layanan Jasa PayPal DC CONVERT",
       "itemListElement": [
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
             "name": "Jasa Top Up Saldo PayPal",
-            "url": "https://jasatoppay.com/",
+            "url": `${SITE_URL}/`,
             "description": "Pengisian saldo PayPal dengan pembayaran Rupiah lewat bank lokal dan e-wallet, proses 5–15 menit.",
           },
         },
@@ -176,7 +175,7 @@ function RootShell({ children }: { children: ReactNode }) {
           "itemOffered": {
             "@type": "Service",
             "name": "Jasa Convert PayPal ke Rupiah",
-            "url": "https://jasatoppay.com/convert",
+            "url": `${SITE_URL}/convert`,
             "description": "Pencairan saldo PayPal ke rekening bank lokal dan e-wallet Indonesia.",
           },
         },
@@ -185,7 +184,7 @@ function RootShell({ children }: { children: ReactNode }) {
           "itemOffered": {
             "@type": "Service",
             "name": "Jasa Bayar Belanja Website Luar Negeri",
-            "url": "https://jasatoppay.com/jasa-bayar",
+            "url": `${SITE_URL}/jasa-bayar`,
             "description": "Pembayaran belanja eBay, Amazon, langganan aplikasi, kursus online, dan invoice luar negeri.",
           },
         },
@@ -227,4 +226,4 @@ function RootComponent() {
       </PreferencesProvider>
     </QueryClientProvider>
   );
-}
+          }
