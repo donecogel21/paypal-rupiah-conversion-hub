@@ -1,15 +1,15 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState, type FormEvent } from 'react';
-import { Check, MessageCircle, Plus, Search, Star, Trash2, X } from 'lucide-react';
+import { Check, MessageCircle, Plus, Save, Search, Star, Trash2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { StatusBadge } from '@/components/order-progress';
 import { ORDER_STATUSES, formatDate, type OrderStatus } from '@/lib/orders';
-import { rupiah, TOPUP_RATE } from '@/lib/paypal';
+import { CONVERT_SERVICE, CONVERT_THRESHOLD_USD, rupiah } from '@/lib/paypal';
+import { useRates } from '@/lib/rates';
 
 export const Route = createFileRoute('/_authenticated/admin')({
-  // Page access only; the database itself refuses every admin action from a non-admin account.
   beforeLoad: async ({ context }) => {
     const { data } = await supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
     if (data !== true) throw redirect({ to: '/akun' });
@@ -17,9 +17,9 @@ export const Route = createFileRoute('/_authenticated/admin')({
   head: () => ({
     meta: [
       { title: 'Panel Admin — DC CONVERT' },
-      { name: 'description', content: 'Kelola pesanan top up dan ulasan pelanggan.' },
+      { name: 'description', content: 'Kelola pesanan top up, convert, rate layanan, dan ulasan pelanggan.' },
       { property: 'og:title', content: 'Panel Admin — DC CONVERT' },
-      { property: 'og:description', content: 'Kelola pesanan top up dan ulasan pelanggan.' },
+      { property: 'og:description', content: 'Kelola pesanan top up, convert, rate layanan, dan ulasan pelanggan.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary' },
       { name: 'robots', content: 'noindex, nofollow' },
@@ -31,10 +31,9 @@ export const Route = createFileRoute('/_authenticated/admin')({
 type StatusFilter = OrderStatus | 'Semua';
 
 function AdminPage() {
-  const [tab, setTab] = useState<'pesanan' | 'ulasan'>('pesanan');
+  const [tab, setTab] = useState<'pesanan' | 'rate' | 'ulasan'>('pesanan');
   const queryClient = useQueryClient();
 
-  // New orders and reviews reach the panel as they happen.
   useEffect(() => {
     const channel = supabase
       .channel(`admin-${Math.random().toString(36).slice(2)}`)
@@ -49,20 +48,22 @@ function AdminPage() {
     <main className="site-width section admin-page">
       <div className="page-heading">
         <span className="eyebrow">PANEL ADMIN</span>
-        <h1>Kelola pesanan dan ulasan</h1>
-        <p>Pesanan baru muncul otomatis. Ubah status setelah pembayaran Anda periksa.</p>
+        <h1>Kelola pesanan, rate, dan ulasan</h1>
+        <p>Pesanan baru muncul otomatis. Ubah status atau isi rate pesanan convert mulai $100 di sini.</p>
       </div>
       <div className="segmented" role="tablist" aria-label="Bagian panel admin">
         <button type="button" role="tab" aria-selected={tab === 'pesanan'} onClick={() => setTab('pesanan')}>Pesanan</button>
+        <button type="button" role="tab" aria-selected={tab === 'rate'} onClick={() => setTab('rate')}>Pengaturan Rate</button>
         <button type="button" role="tab" aria-selected={tab === 'ulasan'} onClick={() => setTab('ulasan')}>Ulasan</button>
       </div>
-      {tab === 'pesanan' ? <OrdersTab /> : <ReviewsTab />}
+      {tab === 'pesanan' ? <OrdersTab /> : tab === 'rate' ? <RatesTab /> : <ReviewsTab />}
     </main>
   );
 }
 
 function OrdersTab() {
   const queryClient = useQueryClient();
+  const rates = useRates();
   const [filter, setFilter] = useState<StatusFilter>('Menunggu Pembayaran');
   const [search, setSearch] = useState('');
   const [applied, setApplied] = useState('');
@@ -80,7 +81,7 @@ function OrdersTab() {
   });
 
   const update = useMutation({
-    mutationFn: async (input: { id: string; status?: OrderStatus; admin_note?: string }) => {
+    mutationFn: async (input: { id: string; status?: OrderStatus; admin_note?: string; rate_idr?: number; total_idr?: number }) => {
       const { id, ...changes } = input;
       const { error } = await supabase.from('transactions').update(changes).eq('id', id);
       if (error) throw error;
@@ -113,40 +114,199 @@ function OrdersTab() {
       {orders.data?.length === 0 && <p className="muted">Tidak ada pesanan pada daftar ini.</p>}
 
       <ul className="admin-list">
-        {orders.data?.map((o) => (
-          <li key={o.id} className="panel">
-            <div className="order-row">
-              <strong className="order-id">{o.id}</strong>
-              <StatusBadge status={o.status} />
-            </div>
-            <dl className="admin-facts">
-              <div><dt>Pelanggan</dt><dd>{o.customer_name}</dd></div>
-              <div><dt>WhatsApp</dt><dd>{o.whatsapp}</dd></div>
-              <div><dt>Email PayPal</dt><dd>{o.paypal_email}</dd></div>
-              <div><dt>Bayar melalui</dt><dd>{o.payment_method}</dd></div>
-              <div><dt>Nominal</dt><dd>${Number(o.amount_usd)} USD</dd></div>
-              <div><dt>Total</dt><dd>{rupiah(Number(o.total_idr))}</dd></div>
-              <div><dt>Rate</dt><dd>{rupiah(o.rate_idr)}{o.rate_idr !== TOPUP_RATE && <em className="rate-warning"> (bukan rate saat ini)</em>}</dd></div>
-              <div><dt>Dibuat</dt><dd>{formatDate(o.created_at)}</dd></div>
-            </dl>
-            <NoteForm id={o.id} note={o.admin_note} onSave={(admin_note) => update.mutate({ id: o.id, admin_note })} />
-            <div className="admin-actions">
-              {o.status === 'Menunggu Pembayaran' && <Button size="sm" disabled={update.isPending} onClick={() => update.mutate({ id: o.id, status: 'Memvalidasi Pembayaran' })}><Check />Pembayaran diterima</Button>}
-              {o.status !== 'Selesai' && o.status !== 'Dibatalkan' && <Button size="sm" variant="outline" disabled={update.isPending} onClick={() => update.mutate({ id: o.id, status: 'Selesai' })}><Check />Saldo terkirim, selesai</Button>}
-              {o.status !== 'Dibatalkan' && o.status !== 'Selesai' && <Button size="sm" variant="ghost" disabled={update.isPending} onClick={() => update.mutate({ id: o.id, status: 'Dibatalkan' })}><X />Batalkan</Button>}
-              <label className="status-select">
-                <span>Status</span>
-                <select value={o.status} disabled={update.isPending} onChange={(e) => update.mutate({ id: o.id, status: e.target.value as OrderStatus })}>
-                  {ORDER_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
-                </select>
-              </label>
-              <Button asChild size="sm" variant="ghost">
-                <a href={`https://wa.me/${o.whatsapp.replace(/\D/g, '').replace(/^0/, '62')}?text=${encodeURIComponent(`Halo ${o.customer_name}, ini admin DC CONVERT mengenai pesanan top up ${o.id}.`)}`} target="_blank" rel="noopener noreferrer"><MessageCircle />Chat pelanggan</a>
-              </Button>
-            </div>
-          </li>
-        ))}
+        {orders.data?.map((o) => {
+          const isConvert = o.service === CONVERT_SERVICE;
+          const amountUsd = Number(o.amount_usd);
+          const isLargeConvert = isConvert && amountUsd >= CONVERT_THRESHOLD_USD;
+          const expectedRate = isConvert ? (isLargeConvert ? rates.convert_rate_large : rates.convert_rate_small) : rates.topup_rate;
+          const rateMismatch = expectedRate !== null && o.rate_idr > 0 && o.rate_idr !== expectedRate;
+
+          return (
+            <li key={o.id} className="panel">
+              <div className="order-row">
+                <div>
+                  <span className="article-topic">{o.service || 'Top Up Saldo PayPal'}</span>
+                  <div><strong className="order-id">{o.id}</strong></div>
+                </div>
+                <StatusBadge status={o.status} />
+              </div>
+              <dl className="admin-facts">
+                <div><dt>Pelanggan</dt><dd>{o.customer_name}</dd></div>
+                <div><dt>WhatsApp</dt><dd>{o.whatsapp}</dd></div>
+                <div><dt>{isConvert ? 'Email PayPal pengirim' : 'Email PayPal tujuan'}</dt><dd>{o.paypal_email}</dd></div>
+                <div>
+                  <dt>{isConvert ? 'Cairkan ke' : 'Bayar melalui'}</dt>
+                  <dd>{o.payment_method}{isConvert && o.payout_account ? ` — ${o.payout_account}` : ''}</dd>
+                </div>
+                <div><dt>Nominal</dt><dd>${amountUsd} USD</dd></div>
+                <div>
+                  <dt>{isConvert ? 'Dicairkan' : 'Total bayar'}</dt>
+                  <dd>{Number(o.total_idr) > 0 ? rupiah(Number(o.total_idr)) : <em className="rate-warning">Belum diisi admin</em>}</dd>
+                </div>
+                <div>
+                  <dt>Rate</dt>
+                  <dd>
+                    {o.rate_idr > 0 ? rupiah(o.rate_idr) : <em className="rate-warning">Menunggu konfirmasi admin</em>}
+                    {rateMismatch && <em className="rate-warning"> (bukan rate saat ini)</em>}
+                  </dd>
+                </div>
+                <div><dt>Dibuat</dt><dd>{formatDate(o.created_at)}</dd></div>
+              </dl>
+
+              {isConvert && (
+                <ConvertRateForm
+                  id={o.id}
+                  amountUsd={amountUsd}
+                  currentRate={o.rate_idr}
+                  disabled={update.isPending}
+                  onSave={(rate_idr, total_idr) => update.mutate({ id: o.id, rate_idr, total_idr })}
+                />
+              )}
+
+              <NoteForm id={o.id} note={o.admin_note} onSave={(admin_note) => update.mutate({ id: o.id, admin_note })} />
+              <div className="admin-actions">
+                {o.status === 'Menunggu Pembayaran' && (
+                  <Button size="sm" disabled={update.isPending} onClick={() => update.mutate({ id: o.id, status: 'Memvalidasi Pembayaran' })}>
+                    <Check />{isConvert ? 'Saldo PayPal diterima' : 'Pembayaran diterima'}
+                  </Button>
+                )}
+                {o.status !== 'Selesai' && o.status !== 'Dibatalkan' && (
+                  <Button size="sm" variant="outline" disabled={update.isPending} onClick={() => update.mutate({ id: o.id, status: 'Selesai' })}>
+                    <Check />{isConvert ? 'Rupiah terkirim, selesai' : 'Saldo terkirim, selesai'}
+                  </Button>
+                )}
+                {o.status !== 'Dibatalkan' && o.status !== 'Selesai' && (
+                  <Button size="sm" variant="ghost" disabled={update.isPending} onClick={() => update.mutate({ id: o.id, status: 'Dibatalkan' })}>
+                    <X />Batalkan
+                  </Button>
+                )}
+                <label className="status-select">
+                  <span>Status</span>
+                  <select value={o.status} disabled={update.isPending} onChange={(e) => update.mutate({ id: o.id, status: e.target.value as OrderStatus })}>
+                    {ORDER_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                  </select>
+                </label>
+                <Button asChild size="sm" variant="ghost">
+                  <a
+                    href={`https://wa.me/${o.whatsapp.replace(/\D/g, '').replace(/^0/, '62')}?text=${encodeURIComponent(`Halo ${o.customer_name}, ini admin DC CONVERT mengenai pesanan ${isConvert ? 'convert' : 'top up'} ${o.id}.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MessageCircle />Chat pelanggan
+                  </a>
+                </Button>
+              </div>
+            </li>
+          );
+        })}
       </ul>
+    </section>
+  );
+}
+
+function ConvertRateForm({
+  id,
+  amountUsd,
+  currentRate,
+  disabled,
+  onSave,
+}: {
+  id: string;
+  amountUsd: number;
+  currentRate: number;
+  disabled: boolean;
+  onSave: (rateIdr: number, totalIdr: number) => void;
+}) {
+  const [rate, setRate] = useState(currentRate > 0 ? String(currentRate) : '');
+  useEffect(() => setRate(currentRate > 0 ? String(currentRate) : ''), [currentRate]);
+
+  const numericRate = Number(rate);
+  const valid = Number.isFinite(numericRate) && numericRate > 0 && numericRate !== currentRate;
+
+  return (
+    <form
+      className="note-form"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!Number.isFinite(numericRate) || numericRate <= 0) return;
+        const roundedRate = Math.round(numericRate);
+        onSave(roundedRate, Math.round(amountUsd * roundedRate));
+      }}
+    >
+      <input
+        type="number"
+        min="1000"
+        step="100"
+        aria-label={`Rate convert untuk pesanan ${id}`}
+        placeholder="Isi rate convert per USD (mis. 14500)"
+        value={rate}
+        onChange={(e) => setRate(e.target.value)}
+      />
+      <Button type="submit" size="sm" variant="outline" disabled={disabled || !valid}>
+        <Save />Simpan rate ({Number.isFinite(numericRate) && numericRate > 0 ? rupiah(Math.round(amountUsd * numericRate)) : '—'})
+      </Button>
+    </form>
+  );
+}
+
+function RatesTab() {
+  const queryClient = useQueryClient();
+  const rates = useRates();
+  const [topup, setTopup] = useState(String(rates.topup_rate));
+  const [convertSmall, setConvertSmall] = useState(String(rates.convert_rate_small));
+  const [convertLarge, setConvertLarge] = useState(rates.convert_rate_large ? String(rates.convert_rate_large) : '');
+
+  useEffect(() => {
+    setTopup(String(rates.topup_rate));
+    setConvertSmall(String(rates.convert_rate_small));
+    setConvertLarge(rates.convert_rate_large ? String(rates.convert_rate_large) : '');
+  }, [rates.topup_rate, rates.convert_rate_small, rates.convert_rate_large]);
+
+  const save = useMutation({
+    mutationFn: async () => {
+      const topupRate = Math.round(Number(topup));
+      const smallRate = Math.round(Number(convertSmall));
+      const largeRate = convertLarge.trim() ? Math.round(Number(convertLarge)) : null;
+      if (topupRate <= 0 || smallRate <= 0 || (largeRate !== null && largeRate <= 0)) {
+        throw new Error('Rate tidak valid');
+      }
+      const { error } = await supabase
+        .from('settings')
+        .update({
+          topup_rate: topupRate,
+          convert_rate_small: smallRate,
+          convert_rate_large: largeRate,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', true);
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['settings', 'rates'] }),
+  });
+
+  return (
+    <section aria-label="Pengaturan Rate">
+      <form className="panel form-stack" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
+        <h2>Rate Layanan Aktif</h2>
+        <p className="muted">Perubahan rate langsung berlaku pada kalkulator Top Up dan Convert di website.</p>
+        <div className="form-row">
+          <label className="field">
+            <span>Rate Top Up (Rp / USD)</span>
+            <input type="number" min="1000" step="100" required value={topup} onChange={(e) => setTopup(e.target.value)} />
+          </label>
+          <label className="field">
+            <span>Rate Convert &lt; ${CONVERT_THRESHOLD_USD} (Rp / USD)</span>
+            <input type="number" min="1000" step="100" required value={convertSmall} onChange={(e) => setConvertSmall(e.target.value)} />
+          </label>
+          <label className="field">
+            <span>Rate Convert ≥ ${CONVERT_THRESHOLD_USD} (kosongkan = konfirmasi admin)</span>
+            <input type="number" min="1000" step="100" placeholder="Dikonfirmasi admin" value={convertLarge} onChange={(e) => setConvertLarge(e.target.value)} />
+          </label>
+        </div>
+        {save.isError && <p className="form-error" role="alert">Rate tidak tersimpan. Pastikan izin admin pada tabel settings sudah aktif di Lovable Cloud.</p>}
+        {save.isSuccess && <p className="form-notice" role="status">Rate layanan berhasil diperbarui.</p>}
+        <Button type="submit" disabled={save.isPending}><Save />Simpan pengaturan rate</Button>
+      </form>
     </section>
   );
 }
