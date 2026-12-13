@@ -7,7 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/auth-provider';
 import { usePreferences } from '@/components/preferences';
 import { myProfileQuery, rememberOrder } from '@/lib/orders';
-import { TOPUP_SERVICE, topupTotal, rupiah, whatsappUrl } from '@/lib/paypal';
+import { TOPUP_SERVICE, rupiah, whatsappUrl } from '@/lib/paypal';
 import { useRates } from '@/lib/rates';
 
 const METHODS = ['DANA', 'OVO', 'GoPay', 'ShopeePay', 'BCA', 'Mandiri', 'BNI', 'BRI', 'Bank lainnya'];
@@ -36,24 +36,19 @@ export function Calculator() {
   }, [profile.data]);
 
   const usd = Number(amount) || 0;
-  const topupRate = rates.topup_rate;
-  const total = topupTotal(usd, topupRate);
+  const activeRate = rates.topup_rate;
+  const total = Math.max(0, usd) * activeRate;
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setBusy(true); setError('');
     const { data, error: err } = await supabase.rpc('create_order', {
-      p_name: name,
-      p_whatsapp: whatsapp,
-      p_paypal_email: email,
-      p_payment_method: method,
-      p_amount_usd: usd,
-      p_rate_idr: topupRate,
+      p_name: name, p_whatsapp: whatsapp, p_paypal_email: email, p_payment_method: method, p_amount_usd: usd, p_rate_idr: activeRate,
     });
     setBusy(false);
     if (err || !data) { setError(tr('Pesanan tidak tersimpan. Periksa isian Anda lalu coba lagi.')); return; }
     rememberOrder(data);
-    setPlaced({ id: data, usd, rate: topupRate, total, method, email });
+    setPlaced({ id: data, usd, rate: activeRate, total, method, email });
   };
 
   const message = placed
@@ -68,7 +63,7 @@ export function Calculator() {
             <span className="calc-emblem"><WalletCards size={22} /></span>
             <div><span className="calc-kicker">TOP UP PAYPAL</span><h2>{tr('Kalkulator Top Up')}</h2></div>
           </div>
-          <span className="rate-pill"><Sparkles size={13} />1 USD = {rupiah(topupRate)}</span>
+          <span className="rate-pill"><Sparkles size={13} />1 USD = {rupiah(activeRate)}</span>
         </div>
         <div className="calc-assurances" aria-label={tr('Ringkasan layanan top up')}>
           <span><Zap size={14} />5–15 {tr('menit')}</span>
@@ -138,4 +133,4 @@ export function Calculator() {
       )}
     </>
   );
-}
+          }
