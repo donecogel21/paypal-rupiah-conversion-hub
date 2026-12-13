@@ -185,7 +185,7 @@
       "full": "Rate top up adalah jumlah Rupiah yang Anda bayar untuk setiap 1 USD saldo PayPal. Rate top up saldo PayPal saat ini Rp 18.500 per USD dan sama untuk semua nominal.\n\nRumusnya: total bayar = nominal USD × 18.500. Beberapa contoh: $5 = Rp 92.500, $10 = Rp 185.000, $25 = Rp 462.500, $50 = Rp 925.000, $100 = Rp 1.850.000.\n\nRate jasa top up tidak sama dengan kurs yang Anda lihat di berita atau aplikasi bank. Kurs tersebut adalah kurs tengah pasar, sedangkan rate top up sudah mencakup penyediaan saldo dan proses pengirimannya.\n\nRate dapat berubah mengikuti kondisi pasar. Kalkulator di website memberi hitungan awal; angka yang berlaku adalah yang dikonfirmasi admin saat Anda memesan. Bayarlah sesuai total yang dikonfirmasi agar pembayaran cepat tervalidasi."
     },
     {
-      {
+      
       "t": "Keamanan Top Up: Data yang Boleh dan Tidak Boleh Dibagikan",
       "full": "Untuk top up saldo PayPal, satu-satunya data akun yang dibutuhkan adalah alamat email PayPal Anda. Saldo dikirim ke email itu, sama seperti orang lain mengirim uang kepada Anda.\n\nData yang tidak pernah diperlukan: kata sandi PayPal, kode OTP, kode keamanan dari aplikasi autentikasi, atau akses login ke email Anda. Jika ada pihak yang memintanya dengan alasan top up, hentikan transaksi.\n\nSebelum membayar, cocokkan tiga hal dengan admin: rate, total pembayaran, dan tujuan pembayaran. Periksa ulang ejaan email PayPal tujuan. Setelah membayar, simpan bukti bayar dan ID transaksi sampai saldo masuk.\n\nSaat memeriksa saldo, buka PayPal dari alamat resmi paypal.com atau aplikasi resminya, bukan dari tautan yang dikirim lewat pesan. Aktifkan verifikasi dua langkah di akun PayPal Anda agar saldo tetap aman setelah top up."
     }
