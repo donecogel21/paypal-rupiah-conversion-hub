@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { ArticleCard } from '@/components/content-page';
 import { usePreferences } from '@/components/preferences';
 import { findArticle, readingMinutes, relatedArticles } from '@/lib/articles';
-import { SITE_URL } from '@/lib/metadata';
+import { robotsMeta, SITE_URL } from '@/lib/metadata';
 import { rupiah, TOPUP_RATE } from '@/lib/paypal';
 
 export const Route = createFileRoute('/blog/$slug')({
@@ -21,12 +21,12 @@ export const Route = createFileRoute('/blog/$slug')({
       meta: [
         { title: `${article.title} — DC CONVERT` },
         { name: 'description', content: article.description },
-        { property: 'og:title', content: article.title },
+        { property: 'og:title', content: `${article.title} — DC CONVERT` },
         { property: 'og:description', content: article.description },
         { property: 'og:type', content: 'article' },
         { property: 'og:url', content: url },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'robots', content: 'noindex, follow' },
+        robotsMeta(`/blog/${params.slug}`),
       ],
       links: [{ rel: 'canonical', href: url }],
       scripts: [

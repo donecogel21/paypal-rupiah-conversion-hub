@@ -1,5 +1,6 @@
 import content from '@/data/source-content.json';
 import extra from '@/data/topup-articles.json';
+import titles from '@/data/article-titles.json';
 
 export type Article = { slug: string; title: string; description: string; topic: string; body: string; section: 'blog' | 'panduan' };
 
@@ -25,7 +26,10 @@ const firstSentence = (text: string) => {
   return plain.length > 155 ? `${plain.slice(0, 152).trimEnd()}…` : plain;
 };
 
-export const articles: Article[] = [
+// Public titles live in article-titles.json, keyed by the stable slug, so renaming an article never changes its address.
+const TITLES: Record<string, string> = titles;
+
+const sourceArticles: Article[] = [
   ...extra.map((a) => ({ ...a, section: 'blog' as const })),
   ...content.blogsData.map((a, i) => ({
     slug: slugify(a.t), title: a.t, description: a.d, topic: BLOG_TOPICS[i] ?? 'PayPal', body: a.full, section: 'blog' as const,
@@ -34,6 +38,8 @@ export const articles: Article[] = [
     slug: slugify(a.t), title: a.t, description: firstSentence(a.full), topic: 'Panduan Lengkap', body: a.full, section: 'panduan' as const,
   })),
 ];
+
+export const articles: Article[] = sourceArticles.map((a) => ({ ...a, title: TITLES[a.slug] ?? a.title }));
 
 export const blogArticles = articles.filter((a) => a.section === 'blog');
 export const guideArticles = articles.filter((a) => a.section === 'panduan');

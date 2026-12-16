@@ -48,3 +48,8 @@
 - [x] 2 artikel convert PayPal tambahan (Indonesia + Inggris).
 - [x] Tampilan halaman daftar dibuat lebih menarik.
 - [ ] Pendaftaran gagal (laporan pengguna): penyebab belum ditemukan di catatan; form kini menampilkan alasan gagal yang spesifik. Menunggu pengguna mencoba lagi dan menyebutkan pesannya.
+
+# Permintaan 16 Des
+- [ ] Judul semua artikel dibuat baru dan unik (tetap tentang PayPal), dengan terjemahan Inggris.
+- [ ] Artikel blog dan panduan boleh muncul di Google dan ChatGPT (jawaban pengguna): hapus noindex, masuk peta situs dan llms.txt.
+- [ ] Beranda dan tampilan seluruh website dibuat lebih simpel.
