@@ -216,7 +216,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <PreferencesProvider>
         <AuthProvider>
-          <div className="site-backdrop" aria-hidden="true"><span /><span /><span /></div>
           <SiteHeader />
           <Analytics />
           <Outlet />

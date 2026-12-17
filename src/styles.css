@@ -3,8 +3,8 @@
 @source "../src";
 @custom-variant dark (&:is(.dark *));
 
-/* Design: "emerald atelier". Deep botanical green, warm ivory and brushed champagne gold.
-   Serif editorial headings and precision-built calculator panels create a distinct premium identity. */
+/* Design: "ink & lime". Near-white pages, near-black ink, one lime accent (--gold), one sans typeface.
+   Flat surfaces, thin borders and light shadows; the final block of this file holds the simple-look overrides. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -30,25 +30,26 @@
   --color-gold: var(--gold);
   --color-gold-foreground: var(--ink);
   --radius-md: 12px;
-  --font-sans: 'Manrope', system-ui, sans-serif;
-  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 :root {
-  --ink: oklch(.20 .045 165);
-  --on-strong: oklch(.985 .012 95);
-  --gold: oklch(.79 .125 82);
-  --gold-soft: oklch(.935 .04 88);
-  --background: oklch(.976 .012 88);
+  --ink: oklch(.17 .012 265);
+  --on-strong: oklch(.99 .003 100);
+  --gold: oklch(.89 .19 128);
+  --gold-soft: oklch(.965 .055 128);
+  --star: oklch(.76 .16 75);
+  --background: oklch(.988 .003 100);
   --foreground: var(--ink);
-  --primary: oklch(.32 .085 165);
+  --primary: var(--ink);
   --primary-foreground: var(--on-strong);
-  --secondary: oklch(.94 .025 150);
-  --muted: oklch(.95 .014 88);
-  --muted-foreground: oklch(.46 .035 165);
+  --secondary: oklch(.955 .004 265);
+  --muted: oklch(.965 .004 265);
+  --muted-foreground: oklch(.47 .015 265);
   --accent: var(--gold-soft);
-  --card: oklch(.994 .008 90);
-  --border: oklch(.875 .025 150);
+  --card: oklch(1 0 0);
+  --border: oklch(.905 .006 265);
   --destructive: oklch(.55 .2 25);
   --destructive-soft: oklch(.955 .03 25);
   --telegram: oklch(.55 .13 231);
@@ -56,43 +57,42 @@
   --success-soft: oklch(.955 .04 160);
   --info: oklch(.5 .14 250);
   --info-soft: oklch(.95 .03 250);
-  --hero-bg: oklch(.17 .04 168);
-  --hero-bg-2: oklch(.27 .07 174);
-  --hero-foreground: oklch(.97 .015 90);
-  --hero-muted: oklch(.8 .035 155);
-  --hero-line: oklch(1 0 0 / .16);
+  --hero-bg: oklch(.17 .012 265);
+  --hero-bg-2: oklch(.2 .014 265);
+  --hero-foreground: oklch(.98 .003 100);
+  --hero-muted: oklch(.78 .01 265);
+  --hero-line: oklch(1 0 0 / .14);
   --paypal-glow: oklch(.75 .13 231);
   --paypal-logo-surface: oklch(.99 .005 250);
-  --overlay: oklch(.12 .035 165 / .68);
-  --shadow: 0 20px 60px oklch(.20 .04 165 / .10);
-  --shadow-strong: 0 35px 90px oklch(.11 .04 165 / .38);
-  --backdrop-line: oklch(.32 .085 165 / .045);
-  --backdrop-glow: .12;
-  --radius: 26px;
+  --overlay: oklch(.12 .01 265 / .68);
+  --shadow: 0 12px 32px oklch(.17 .012 265 / .07);
+  --shadow-strong: 0 18px 48px oklch(.17 .012 265 / .10);
+  --backdrop-line: transparent;
+  --backdrop-glow: 0;
+  --radius: 18px;
 }
 
 .dark {
-  --background: oklch(.135 .025 165);
-  --foreground: oklch(.96 .015 90);
+  --background: oklch(.15 .01 265);
+  --foreground: oklch(.97 .003 100);
   --primary: var(--gold);
   --primary-foreground: var(--ink);
-  --secondary: oklch(.22 .03 160);
-  --muted: oklch(.18 .025 165);
-  --muted-foreground: oklch(.75 .025 155);
-  --accent: oklch(.25 .04 155);
-  --card: oklch(.19 .03 165);
-  --border: oklch(.31 .035 165);
+  --secondary: oklch(.23 .012 265);
+  --muted: oklch(.2 .012 265);
+  --muted-foreground: oklch(.74 .01 265);
+  --accent: oklch(.27 .03 128);
+  --card: oklch(.19 .012 265);
+  --border: oklch(.3 .012 265);
   --destructive: oklch(.62 .19 25);
   --destructive-soft: oklch(.28 .07 25);
   --success: oklch(.76 .14 160);
   --success-soft: oklch(.27 .05 160);
   --info: oklch(.78 .11 250);
   --info-soft: oklch(.27 .05 250);
-  --hero-bg: oklch(.11 .025 165);
-  --hero-bg-2: oklch(.21 .05 172);
-  --shadow: 0 20px 60px oklch(0 0 0 / .35);
-  --backdrop-line: oklch(1 0 0 / .035);
-  --backdrop-glow: .17;
+  --hero-bg: oklch(.11 .01 265);
+  --hero-bg-2: oklch(.13 .01 265);
+  --shadow: 0 12px 32px oklch(0 0 0 / .3);
+  --shadow-strong: 0 18px 48px oklch(0 0 0 / .4);
 }
 
 * { box-sizing: border-box; border-color: var(--border); }
@@ -977,4 +977,93 @@ h1, h2, h3 { letter-spacing: -.035em; }
   .chip { font-size: 12px; padding-inline: 3px; }
   .amount-input input { font-size: 36px; }
   .calc-assurances { gap: 7px; }
+}
+
+/* DC CONVERT — simple "ink & lime" look. Flat, light, one accent. */
+body { background: var(--background); letter-spacing: -.005em; }
+h1, h2, h3, h4 { font-weight: 800; letter-spacing: -.03em; }
+:focus-visible { outline: 2px solid var(--primary); }
+.dark em { background: none; color: var(--gold); }
+.star-on { color: var(--star); fill: var(--star); }
+
+.site-header { background: color-mix(in oklch, var(--background) 90%, transparent); backdrop-filter: blur(12px); border-bottom-color: var(--border); }
+.nav-inner { height: 68px; }
+.brand-mark { width: 38px; height: 38px; border: 0; border-radius: 11px; background: var(--ink); color: var(--gold); box-shadow: none; font-size: 14px; font-weight: 800; letter-spacing: -.04em; }
+.brand-copy { font-size: 17px; font-weight: 800; letter-spacing: -.02em; text-transform: none; }
+.brand-accent { color: var(--muted-foreground); }
+.site-footer .brand-accent { color: var(--gold); }
+.desktop-nav .nav-active { background: var(--secondary); color: var(--foreground); }
+
+/* Home hero: plain page background, text left, calculator right. */
+.hero {
+  --hero-foreground: var(--foreground); --hero-muted: var(--muted-foreground); --hero-line: var(--border);
+  width: auto; margin: 0; padding: 56px 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--foreground);
+}
+.hero::before { display: none; }
+.hero-grid { gap: 56px; align-items: start; }
+.hero-badge { border: 0; background: var(--gold); color: var(--ink); backdrop-filter: none; letter-spacing: .08em; font-size: 11px; }
+.hero-copy h1 { font-size: clamp(40px, 5.2vw, 68px); font-weight: 800; line-height: 1.04; letter-spacing: -.045em; }
+.hero-copy h1 em { display: inline; color: inherit; font-style: normal; font-weight: 800; background: linear-gradient(transparent 62%, var(--gold) 62%); }
+.dark .hero-copy h1 em { background: none; color: var(--gold); }
+.hero-stats dd { font-weight: 800; }
+.hero-actions a:hover { background: var(--muted); transform: none; }
+.payment-strip { margin-top: 48px; }
+.payment-logos li { font-weight: 700; background: var(--card); }
+
+/* Calculators: clean white card. */
+.calculator, .calculator-flat {
+  --hero-foreground: var(--on-strong); --hero-muted: oklch(.78 .01 265); --hero-line: oklch(1 0 0 / .14);
+  border: 1px solid var(--border); border-radius: 24px; background: var(--card); box-shadow: var(--shadow-strong);
+}
+.calc-emblem { border: 0; border-radius: 13px; background: var(--ink); box-shadow: none; }
+.calc-title h2 { font-size: 22px; font-weight: 800; }
+.rate-pill { border: 0; }
+.amount-input { border-color: var(--border); border-radius: 14px; box-shadow: none; }
+.amount-input:focus-within { border-color: var(--foreground); box-shadow: none; }
+.amount-input > span:first-child, .amount-input input { font-weight: 800; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--foreground); box-shadow: none; }
+.chip:hover { transform: none; border-color: var(--foreground); }
+.chip[aria-pressed="true"] { box-shadow: none; }
+.calc-result { border: 0; border-radius: 14px; background: var(--hero-bg); }
+.calc-result::after { display: none; }
+.calc-result output { font-weight: 800; }
+.calculator .order-button { border-radius: 14px; box-shadow: none; font-weight: 700; }
+.calculator .order-button:hover { transform: none; }
+
+/* Sections and cards. */
+.section { padding-top: 88px; }
+.section-heading h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; }
+.page-heading h1 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 800; }
+.eyebrow { border: 0; padding: 0; background: none; color: var(--muted-foreground); letter-spacing: .14em; margin-bottom: 12px; }
+.panel, .bento-item, .article-card, .service-duo a, .tp-guide-card, .explain-grid article, details { border-color: var(--border); box-shadow: none; }
+.article-card:hover, a.article-card:hover, .service-duo a:hover, .tp-guide-card:hover, .explain-grid article:hover, .jb-card:hover { border-color: var(--foreground); box-shadow: none; transform: translateY(-2px); }
+.article-card h3 { font-size: 18px; line-height: 1.3; }
+.bento-item { min-height: 0; }
+.bento-0, .service-duo a:first-child, .cta-band { background: var(--hero-bg); }
+.bento-3 { background: var(--gold); }
+.service-duo a { padding: 26px; }
+.service-duo a::before { display: none; }
+.service-duo h3 { font-size: 21px; }
+.steps-grid li { background: var(--card); border: 1px solid var(--border); }
+.step-number { width: 36px; height: 36px; font-size: 15px; background: var(--gold); color: var(--ink); margin-bottom: 18px; }
+.steps-grid h3 { font-size: 19px; }
+details { border-radius: 14px; }
+.telegram-band, .cta-band { border-radius: 24px; box-shadow: none; }
+.site-footer { margin-top: 96px; border-radius: 0; background: var(--hero-bg); }
+.tp-guide-card { border-radius: var(--radius); }
+.tp-guide-art { background: var(--muted); }
+.disclaimer-note { border-left-color: var(--foreground); background: var(--muted); }
+
+@media (max-width: 1020px) { .steps-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .nav-inner { height: 62px; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+  .hero { width: auto; margin-top: 0; padding-top: 32px; border-radius: 0; }
+  .hero-grid { gap: 28px; }
+  .hero-copy h1 { font-size: clamp(36px, 10.5vw, 50px); margin: 16px 0 14px; }
+  .hero-copy > p { font-size: 16px; }
+  .hero-stats { margin: 22px 0; }
+  .calculator, .calculator-flat { border-radius: 20px; }
+  .section { padding-top: 64px; }
+  .site-footer { margin-top: 72px; border-radius: 0; }
 }

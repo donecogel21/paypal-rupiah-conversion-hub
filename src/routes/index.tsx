@@ -1,21 +1,16 @@
 import { usePreferences } from '@/components/preferences';
-import { useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, ArrowUpRight, Search, Send, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Search, Send, ShieldCheck } from 'lucide-react';
 import { ArticleCard } from '@/components/content-page';
 import { blogArticles } from '@/lib/articles';
 import { SITE_URL } from '@/lib/metadata';
 import { Button } from '@/components/ui/button';
-import { BenefitsSection, TelegramSection } from '@/components/site';
+import { TelegramSection } from '@/components/site';
 import { Calculator } from '@/components/calculator';
-import { TopupFlow } from '@/components/topup-flow';
 import { TELEGRAM_URL, rupiah } from '@/lib/paypal';
 import { useRates } from '@/lib/rates';
-import { PayPalMotion, Ticker, useReveal } from '@/components/motion';
-import { ServiceTutorials } from '@/components/service-tutorials';
+import { useReveal } from '@/components/motion';
 import content from '@/data/source-content.json';
-
-const HOME_TICKER = ['Rate Rp 18.500 / USD', 'Proses 5–15 menit', 'BCA', 'Mandiri', 'BNI', 'BRI', 'DANA', 'OVO', 'GoPay', 'ShopeePay', 'Pesanan bisa dilacak', 'Tanpa kata sandi PayPal'];
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -79,27 +74,22 @@ const ABOUT_SERVICE = [
   { q: "Apakah ini layanan resmi PayPal?", a: "Bukan. Ini layanan independen yang tidak terafiliasi, tidak disponsori, dan tidak didukung oleh PayPal. PayPal adalah merek dagang milik PayPal, Inc." },
 ];
 
+const STEPS = [
+  { title: "Hitung total", text: "Masukkan nominal USD di kalkulator, lalu cek total Rupiah." },
+  { title: "Buat pesanan", text: "Pastikan email PayPal tujuan benar. Buat pesanan dan konfirmasi ke admin lewat WhatsApp." },
+  { title: "Saldo masuk", text: "Cek saldo PayPal dan pantau pesanan menggunakan ID transaksi." },
+];
+
 function Home() {
-  const { tr, language } = usePreferences();
-  const [motionPaused, setMotionPaused] = useState(false);
+  const { tr } = usePreferences();
   const rates = useRates();
   useReveal();
 
-  const tickerItems = [
-    `${tr('Rate')} ${rupiah(rates.topup_rate)} / USD`,
-    ...HOME_TICKER.slice(1).map((t) => tr(t)),
-  ];
-
   return (
     <>
-      <section className={`hero tp-home-hero${motionPaused ? ' tp-motion-paused' : ''}`}>
-        <div className="hero-motion" aria-hidden="true">
-          <span className="hero-beam" />
-          {['$', 'Rp', '$', 'Rp', '$', 'Rp', '$'].map((c, i) => <span key={i} className={`hero-coin hero-coin-${i}`}>{c}</span>)}
-        </div>
+      <section className="hero home-hero">
         <div className="site-width hero-grid">
           <div className="hero-copy cv-rise">
-            <PayPalMotion paused={motionPaused} onToggle={() => setMotionPaused((value) => !value)} english={language === 'en'} />
             <span className="hero-badge"><ShieldCheck size={14} />{tr("JASA TOP UP SALDO PAYPAL TERPERCAYA")}</span>
             <h1>{tr("Top up saldo PayPal.")} <em>{tr("Cepat. Mudah.")} {tr("Terpercaya.")}</em></h1>
             <p>
@@ -119,7 +109,7 @@ function Home() {
               <Button asChild size="lg" variant="ghost"><Link to="/lacak"><Search />{tr("Lacak Pesanan")}</Link></Button>
             </div>
           </div>
-          <div className="cv-rise cv-d1 tp-calc"><Calculator /></div>
+          <div className="cv-rise cv-d1"><Calculator /></div>
         </div>
         <div className="site-width payment-strip">
           <span>{tr("Bayar top up lewat bank")} {tr("dan e-wallet favorit Anda")}</span>
@@ -127,12 +117,7 @@ function Home() {
             {['BCA', 'Mandiri', 'BNI', 'BRI', 'DANA', 'OVO', 'GoPay', 'ShopeePay'].map((m) => <li key={m}>{m}</li>)}
           </ul>
         </div>
-        <div className="site-width"><Ticker items={tickerItems} label={tr('Ringkasan layanan top up')} /></div>
       </section>
-
-      <div className="reveal"><BenefitsSection /></div>
-
-      <ServiceTutorials compact />
 
       <section className="section site-width" aria-labelledby="services-title">
         <div className="section-heading">
@@ -158,26 +143,24 @@ function Home() {
         </div>
       </section>
 
-      <section className="section site-width" aria-labelledby="about-service-title">
-        <div className="section-heading">
-          <span className="eyebrow">{tr("TENTANG LAYANAN")}</span>
-          <h2 id="about-service-title">{tr("Penjelasan tentang jasa PayPal ini.")}</h2>
-          <p>{tr("Hal yang perlu Anda ketahui sebelum memakai layanan kami.")}</p>
+      <section className="section site-width" aria-labelledby="steps-title">
+        <div className="section-heading section-heading-row">
+          <div>
+            <span className="eyebrow">{tr("CARA TOP UP")}</span>
+            <h2 id="steps-title">{tr("Tiga langkah, beres.")}</h2>
+          </div>
+          <Button asChild variant="outline"><Link to="/tutorial">{tr("Lihat tutorial lengkap")} <ArrowRight /></Link></Button>
         </div>
-        <div className="explain-grid reveal stagger">
-          {ABOUT_SERVICE.map((item, i) => (
-            <article key={item.q}>
-              <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{tr(item.q)}</h3>
-              <p>{tr(item.a)}</p>
-            </article>
+        <ol className="steps-grid reveal stagger">
+          {STEPS.map((step, i) => (
+            <li key={step.title}>
+              <span className="step-number" aria-hidden="true">{i + 1}</span>
+              <h3>{tr(step.title)}</h3>
+              <p>{tr(step.text)}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
-
-      <div className="reveal"><TopupFlow /></div>
-
-      <div className="reveal"><TelegramSection /></div>
 
       <section className="section site-width">
         <div className="section-heading section-heading-row">
@@ -192,13 +175,14 @@ function Home() {
         </div>
       </section>
 
-      <section className="section site-width faq-preview">
+      <section className="section site-width faq-preview" aria-labelledby="faq-title">
         <div className="section-heading">
-          <span className="eyebrow">{tr("PERTANYAAN UMUM")}</span>
-          <h2>{tr("Masih ada yang ingin ditanyakan?")}</h2>
+          <span className="eyebrow">{tr("TENTANG LAYANAN")}</span>
+          <h2 id="faq-title">{tr("Penjelasan tentang jasa PayPal ini.")}</h2>
+          <p>{tr("Hal yang perlu Anda ketahui sebelum memakai layanan kami.")}</p>
         </div>
         <div className="faq-list">
-          {content.faqItems.slice(0, 4).map((f) => (
+          {[...ABOUT_SERVICE, ...content.faqItems.slice(0, 4)].map((f) => (
             <details key={f.q}>
               <summary>{tr(f.q)}</summary>
               <p>{tr(f.a)}</p>
@@ -208,10 +192,11 @@ function Home() {
         <Button asChild variant="link"><Link to="/faq">{tr("Lihat semua FAQ")} <ArrowRight /></Link></Button>
       </section>
 
+      <div className="reveal"><TelegramSection /></div>
+
       <section className="site-width">
-        <div className="cta-band reveal tp-pulse">
+        <div className="cta-band reveal">
           <div>
-            <Zap size={22} />
             <h2>{tr("Siap mengisi saldo PayPal Anda?")}</h2>
             <p>{tr("Hitung total, buat pesanan, dan pantau prosesnya sampai saldo masuk.")}</p>
           </div>
@@ -220,4 +205,4 @@ function Home() {
       </section>
     </>
   );
-      }
+}

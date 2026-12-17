@@ -26,7 +26,7 @@ export function Brand({ onClick }: { onClick?: () => void }) {
   return (
     <Link to="/" className="brand" {...(onClick ? { onClick } : {})}>
       <span className="brand-mark" aria-hidden="true">DC</span>
-      <span className="brand-copy">dc<span className="brand-accent">convert</span><small>PAYPAL EXCHANGE STUDIO</small></span>
+      <span className="brand-copy">dc<span className="brand-accent">convert</span></span>
     </Link>
   );
 }
