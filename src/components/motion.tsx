@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { BadgeDollarSign, Landmark, Pause, Play, ShoppingBag, Sparkles, Zap } from 'lucide-react';
 
 /** Decorative service illustration, not the site's own brand or a payment control. */
@@ -77,4 +77,27 @@ export function FloatingCoins({ children }: { children?: ReactNode }) {
       {children}
     </div>
   );
+}
+
+/** Counts smoothly to a new number. Decorative: pair it with the final value for screen readers. */
+export function useCountUp(target: number, duration = 450) {
+  const [value, setValue] = useState(target);
+  const shown = useRef(target);
+  useEffect(() => {
+    const from = shown.current;
+    if (from === target || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      shown.current = target;
+      setValue(target);
+      return;
+    }
+    const start = performance.now();
+    let frame = requestAnimationFrame(function tick(now) {
+      const t = Math.min(1, (now - start) / duration);
+      shown.current = from + (target - from) * (1 - (1 - t) ** 3);
+      setValue(shown.current);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [target, duration]);
+  return value;
 }

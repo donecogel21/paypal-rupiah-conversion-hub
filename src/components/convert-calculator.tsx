@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { ArrowDownUp, ArrowRight, Check, LockKeyhole, MessageCircle, Search, ShieldCheck, Sparkles, X, Zap } from 'lucide-react';
+import { ArrowDownUp, ArrowRight, Check, LockKeyhole, MessageCircle, Search, ShieldCheck, X, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/auth-provider';
@@ -9,6 +9,7 @@ import { usePreferences } from '@/components/preferences';
 import { myProfileQuery, rememberOrder } from '@/lib/orders';
 import { CONVERT_SERVICE, CONVERT_THRESHOLD_USD, rupiah, whatsappUrl } from '@/lib/paypal';
 import { useRates } from '@/lib/rates';
+import { useCountUp } from '@/components/motion';
 
 const METHODS = ['DANA', 'OVO', 'GoPay', 'ShopeePay', 'BCA', 'Mandiri', 'BNI', 'BRI', 'Bank lainnya'];
 const QUICK_AMOUNTS = [25, 50, 100, 250, 500];
@@ -39,6 +40,7 @@ export function ConvertCalculator() {
   const usd = Number(amount) || 0;
   const rate = usd >= CONVERT_THRESHOLD_USD ? rates.convert_rate_large : rates.convert_rate_small;
   const total = rate === null ? null : Math.max(0, usd) * rate;
+  const shownTotal = useCountUp(total ?? 0);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -64,7 +66,7 @@ export function ConvertCalculator() {
             <span className="calc-emblem"><ArrowDownUp size={22} /></span>
             <div><span className="calc-kicker">CONVERT PAYPAL</span><h2>{tr('Kalkulator Convert')}</h2></div>
           </div>
-          <span className="rate-pill"><Sparkles size={13} />{rate === null ? tr('Dikonfirmasi admin') : `1 USD = ${rupiah(rate)}`}</span>
+          <span className="rate-pill"><span className="live-dot" aria-hidden="true" />{rate === null ? tr('Dikonfirmasi admin') : `1 USD = ${rupiah(rate)}`}</span>
         </div>
         <div className="calc-assurances" aria-label={tr('Ringkasan layanan convert')}>
           <span><Zap size={14} />5–15 {tr('menit')}</span>
@@ -81,6 +83,7 @@ export function ConvertCalculator() {
           <input id="convert-usd" type="number" min="1" max="100000" step="0.01" required value={amount} onChange={(e) => setAmount(e.target.value)} aria-label={tr('Nominal convert USD')} />
           <span>USD</span>
         </div>
+        <input className="amount-slider" type="range" min="1" max="1000" step="1" value={Math.min(1000, Math.max(1, Math.round(usd)))} onChange={(e) => setAmount(e.target.value)} aria-label={tr('Geser nominal USD')} />
         <div className="chip-row" role="group" aria-label={tr('Pilih nominal cepat')}>
           {QUICK_AMOUNTS.map((n) => (
             <button key={n} type="button" className="chip" aria-pressed={usd === n} onClick={() => setAmount(String(n))}>${n}</button>
@@ -103,8 +106,8 @@ export function ConvertCalculator() {
         </div>
 
         <div className="calc-result">
-          <div><span>{tr('Rupiah yang Anda terima')}</span><small>USD → IDR</small></div>
-          <output aria-live="polite">{total === null ? tr('Dikonfirmasi admin') : rupiah(total)}</output>
+          <div><span>{tr('Rupiah yang Anda terima')}</span><small>{rate === null ? 'USD → IDR' : `$${usd} × ${rupiah(rate)}`}</small></div>
+          <output aria-live="polite">{total === null ? tr('Dikonfirmasi admin') : <><span className="sr-only">{rupiah(total)}</span><span aria-hidden="true">{rupiah(Math.round(shownTotal))}</span></>}</output>
         </div>
 
         {error && <p className="form-error" role="alert">{error}</p>}

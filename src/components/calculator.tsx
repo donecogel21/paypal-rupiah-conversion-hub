@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, Check, LockKeyhole, MessageCircle, Search, ShieldCheck, Sparkles, WalletCards, X, Zap } from 'lucide-react';
+import { ArrowRight, Check, LockKeyhole, MessageCircle, Search, ShieldCheck, WalletCards, X, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/auth-provider';
@@ -9,6 +9,7 @@ import { usePreferences } from '@/components/preferences';
 import { myProfileQuery, rememberOrder } from '@/lib/orders';
 import { TOPUP_SERVICE, rupiah, whatsappUrl } from '@/lib/paypal';
 import { useRates } from '@/lib/rates';
+import { useCountUp } from '@/components/motion';
 
 const METHODS = ['DANA', 'OVO', 'GoPay', 'ShopeePay', 'BCA', 'Mandiri', 'BNI', 'BRI', 'Bank lainnya'];
 const QUICK_AMOUNTS = [5, 10, 25, 50, 100];
@@ -38,6 +39,7 @@ export function Calculator() {
   const usd = Number(amount) || 0;
   const activeRate = rates.topup_rate;
   const total = Math.max(0, usd) * activeRate;
+  const shownTotal = useCountUp(total);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -63,7 +65,7 @@ export function Calculator() {
             <span className="calc-emblem"><WalletCards size={22} /></span>
             <div><span className="calc-kicker">TOP UP PAYPAL</span><h2>{tr('Kalkulator Top Up')}</h2></div>
           </div>
-          <span className="rate-pill"><Sparkles size={13} />1 USD = {rupiah(activeRate)}</span>
+          <span className="rate-pill"><span className="live-dot" aria-hidden="true" />1 USD = {rupiah(activeRate)}</span>
         </div>
         <div className="calc-assurances" aria-label={tr('Ringkasan layanan top up')}>
           <span><Zap size={14} />5–15 {tr('menit')}</span>
@@ -76,6 +78,7 @@ export function Calculator() {
           <input id="usd" type="number" min="1" max="100000" step="0.01" required value={amount} onChange={(e) => setAmount(e.target.value)} aria-label={tr('Nominal top up USD')} />
           <span>USD</span>
         </div>
+        <input className="amount-slider" type="range" min="1" max="500" step="1" value={Math.min(500, Math.max(1, Math.round(usd)))} onChange={(e) => setAmount(e.target.value)} aria-label={tr('Geser nominal USD')} />
         <div className="chip-row" role="group" aria-label={tr('Pilih nominal cepat')}>
           {QUICK_AMOUNTS.map((n) => (
             <button key={n} type="button" className="chip" aria-pressed={usd === n} onClick={() => setAmount(String(n))}>${n}</button>
@@ -96,8 +99,8 @@ export function Calculator() {
         </div>
 
         <div className="calc-result">
-          <div><span>{tr('Total yang Anda bayar')}</span><small>USD → IDR</small></div>
-          <output aria-live="polite">{rupiah(total)}</output>
+          <div><span>{tr('Total yang Anda bayar')}</span><small>{`$${usd} × ${rupiah(activeRate)}`}</small></div>
+          <output aria-live="polite"><span className="sr-only">{rupiah(total)}</span><span aria-hidden="true">{rupiah(Math.round(shownTotal))}</span></output>
         </div>
 
         {error && <p className="form-error" role="alert">{error}</p>}

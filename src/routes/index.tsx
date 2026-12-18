@@ -80,6 +80,8 @@ const STEPS = [
   { title: "Saldo masuk", text: "Cek saldo PayPal dan pantau pesanan menggunakan ID transaksi." },
 ];
 
+const PRICE_LIST = [5, 10, 25, 50, 100, 250];
+
 function Home() {
   const { tr } = usePreferences();
   const rates = useRates();
@@ -109,7 +111,7 @@ function Home() {
               <Button asChild size="lg" variant="ghost"><Link to="/lacak"><Search />{tr("Lacak Pesanan")}</Link></Button>
             </div>
           </div>
-          <div className="cv-rise cv-d1"><Calculator /></div>
+          <div className="cv-rise cv-d1 calc-stage"><Calculator /></div>
         </div>
         <div className="site-width payment-strip">
           <span>{tr("Bayar top up lewat bank")} {tr("dan e-wallet favorit Anda")}</span>
@@ -141,6 +143,23 @@ function Home() {
             <span>{tr("Lihat Jasa Bayar")} <ArrowRight size={16} /></span>
           </Link>
         </div>
+      </section>
+
+      <section className="section site-width" aria-labelledby="prices-title">
+        <div className="section-heading">
+          <span className="eyebrow">{tr("DAFTAR HARGA")}</span>
+          <h2 id="prices-title">{tr("Harga top up PayPal hari ini.")}</h2>
+          <p>{tr("Total mengikuti rate saat ini. Admin mengonfirmasi total sebelum Anda membayar.")}</p>
+        </div>
+        <ul className="price-grid reveal stagger">
+          {PRICE_LIST.map((usd) => (
+            <li key={usd}>
+              <span>Top up</span>
+              <strong>${usd}</strong>
+              <em>{rupiah(usd * rates.topup_rate)}</em>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="section site-width" aria-labelledby="steps-title">

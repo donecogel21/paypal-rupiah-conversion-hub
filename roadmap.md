@@ -54,3 +54,4 @@
 - [ ] Artikel blog dan panduan boleh muncul di Google dan ChatGPT (jawaban pengguna): hapus noindex, masuk peta situs dan llms.txt.
 - [ ] Beranda dan tampilan seluruh website dibuat lebih simpel.
 - [ ] Permintaan 17 Des: tampilan halaman top up (beranda) dan convert dibuat lebih menarik dan canggih.
+- [ ] Permintaan 18 Des: 2 artikel baru tentang jasa convert PayPal receh dan besar, masuk pencarian Google dan ChatGPT (peta situs, llms.txt).
